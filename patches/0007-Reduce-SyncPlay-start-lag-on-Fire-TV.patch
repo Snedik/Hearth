@@ -1,0 +1,161 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Snedik <noreply.7723@gmail.com>
+Date: Fri, 18 Dec 2026 08:44:20 +0100
+Subject: [PATCH 7/8] Reduce SyncPlay start lag on Fire TV
+
+Coalesce duplicate native player events during SyncPlay startup to
+avoid multiple Ready/Unpause rounds, and raise the SkipToSync threshold
+because a native seek takes longer than the web client's 400 ms default,
+which made the TV seek repeatedly without converging.
+---
+ app/src/main/assets/native/ExoPlayerPlugin.js | 37 +++++++++++++++++--
+ app/src/main/assets/native/nativeshell.js     |  6 +++
+ 2 files changed, 40 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/assets/native/ExoPlayerPlugin.js b/app/src/main/assets/native/ExoPlayerPlugin.js
+index a93f4225..a82aef34 100644
+--- a/app/src/main/assets/native/ExoPlayerPlugin.js
++++ b/app/src/main/assets/native/ExoPlayerPlugin.js
+@@ -33,6 +33,10 @@ export class ExoPlayerPlugin {
+         this._buffering = false;
+         this._groupWaiting = false;
+         this._groupUpdatesBound = false;
++        // Ignore the initial playing event of a SyncPlay playback until SyncPlay paused the loaded player
++        this._awaitingSyncPlayStart = false;
++        // Coalesce playing/ready events that the native player reports multiple times for one state change
++        this._lastPlayingNotifiedAt = 0;
+ 
+         this._patchSetCurrentPlaylistItem();
+         this._patchCreateSyncPlayGroup();
+@@ -198,6 +202,8 @@ export class ExoPlayerPlugin {
+         this._paused = false;
+         this._seeking = false;
+         this._playbackRate = 1;
++        this._awaitingSyncPlayStart = this._syncPlay;
++        this._lastPlayingNotifiedAt = 0;
+         this._setPosition((options.startPositionTicks || 0) / 10000);
+ 
+         // SyncPlay starts to control the player once play() returns, so wait until it's actually loaded
+@@ -232,31 +238,36 @@ export class ExoPlayerPlugin {
+                 break;
+             case 'playing':
+                 // Playback before a pending seek is completed doesn't count
+-                if (this._seeking) break;
++                if (this._seeking || this._awaitingSyncPlayStart) break;
+                 this._setBuffering(false);
+                 if (this._paused) {
+                     this._paused = false;
+                     this.events.trigger(this, 'unpause');
+                 }
+-                this.events.trigger(this, 'playing');
++                this._triggerPlaying();
+                 break;
+             case 'pause':
++                this._awaitingSyncPlayStart = false;
++                this._lastPlayingNotifiedAt = 0;
+                 if (!this._paused) {
+                     this._paused = true;
+                     this.events.trigger(this, 'pause');
+                 }
+                 break;
+             case 'waiting':
++                this._lastPlayingNotifiedAt = 0;
+                 this._setBuffering(true);
+                 this.events.trigger(this, 'waiting');
+                 break;
+             case 'ready':
+                 this._setBuffering(false);
+                 // Buffering finished while paused: SyncPlay considers the player ready on its playing event
+-                if (!this._seeking) this.events.trigger(this, 'playing');
++                if (!this._seeking) this._triggerPlaying();
+                 break;
+             case 'seeked':
++                this._awaitingSyncPlayStart = false;
+                 this._seeking = false;
++                this._lastPlayingNotifiedAt = 0;
+                 this.events.trigger(this, 'timeupdate');
+                 break;
+             case 'timeupdate':
+@@ -265,6 +276,8 @@ export class ExoPlayerPlugin {
+             case 'stopped':
+                 this._syncPlay = false;
+                 this._paused = true;
++                this._awaitingSyncPlayStart = false;
++                this._lastPlayingNotifiedAt = 0;
+                 this._groupWaiting = false;
+                 this._nativePlayer.setSyncPlayWaiting(false);
+                 this.events.trigger(this, 'itemstopped', [{
+@@ -300,6 +313,14 @@ export class ExoPlayerPlugin {
+         });
+     }
+ 
++    _triggerPlaying() {
++        const now = Date.now();
++        // The native player reports playing events for the same transition more than once (e.g. seek + isPlayingChanged)
++        if (now - this._lastPlayingNotifiedAt < 750) return;
++        this._lastPlayingNotifiedAt = now;
++        this.events.trigger(this, 'playing');
++    }
++
+     _setBuffering(buffering) {
+         this._buffering = buffering;
+         this._updateWaitingHint();
+@@ -340,6 +361,8 @@ export class ExoPlayerPlugin {
+     }
+ 
+     async stop(destroyPlayer) {
++        this._awaitingSyncPlayStart = false;
++        this._lastPlayingNotifiedAt = 0;
+         this._nativePlayer.stopPlayer();
+ 
+         if (destroyPlayer) {
+@@ -353,12 +376,16 @@ export class ExoPlayerPlugin {
+ 
+     seek(ticks) {
+         if (this._syncPlay) this._seeking = true;
++        this._awaitingSyncPlayStart = false;
++        this._lastPlayingNotifiedAt = 0;
+         this._nativePlayer.seekTicks(ticks);
+     }
+ 
+     currentTime(ms) {
+         if (ms !== undefined) {
+             if (this._syncPlay) this._seeking = true;
++            this._awaitingSyncPlayStart = false;
++            this._lastPlayingNotifiedAt = 0;
+             this._nativePlayer.seekMs(ms);
+         }
+         if (this._syncPlay && !this._paused) {
+@@ -419,11 +446,15 @@ export class ExoPlayerPlugin {
+ 
+     pause() {
+         if (!this._syncPlay) this._paused = true;
++        this._awaitingSyncPlayStart = false;
++        this._lastPlayingNotifiedAt = 0;
+         this._nativePlayer.pausePlayer();
+     }
+ 
+     unpause() {
+         if (!this._syncPlay) this._paused = false;
++        this._awaitingSyncPlayStart = false;
++        this._lastPlayingNotifiedAt = 0;
+         this._nativePlayer.resumePlayer();
+     }
+ 
+diff --git a/app/src/main/assets/native/nativeshell.js b/app/src/main/assets/native/nativeshell.js
+index ffc808a5..3711f5c1 100644
+--- a/app/src/main/assets/native/nativeshell.js
++++ b/app/src/main/assets/native/nativeshell.js
+@@ -60,6 +60,12 @@ if (isTv) {
+         if (localStorage.getItem('syncPlay-useSpeedToSync') === null) {
+             localStorage.setItem('syncPlay-useSpeedToSync', 'false');
+         }
++        // Skipping requires a seek on the native player. Its latency alone can exceed the web client's
++        // default threshold of 400 ms, so the player would seek again right after each correction without
++        // ever converging. Allow a bit more drift before skipping.
++        if (localStorage.getItem('syncPlay-minDelaySkipToSync') === null) {
++            localStorage.setItem('syncPlay-minDelaySkipToSync', '1500');
++        }
+     } catch (e) {
+         console.warn('Failed to apply SyncPlay defaults', e);
+     }

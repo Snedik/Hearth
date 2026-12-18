@@ -1,6 +1,6 @@
-# Jellyfin Fire
+# Hearth
 
-Jellyfin Android app for Fire TV, with SyncPlay support for the integrated player.
+Android app for Fire TV (compatible with Jellyfin servers), with SyncPlay support for the integrated player.
 
 This repository doesn't contain the app's source code. It contains only the changes, which the build applies to the original source of [jellyfin-android](https://github.com/jellyfin/jellyfin-android):
 
@@ -12,7 +12,7 @@ This repository doesn't contain the app's source code. It contains only the chan
 | `fire.sh` | Build script |
 
 > [!NOTE]
-> **This is not an official Jellyfin project.** The changes were developed predominantly with the help of an LLM (Claude by Anthropic) and tested on a Fire TV Stick 4K and an Android phone; commits are marked with `Co-Authored-By: Claude`. See the [Jellyfin LLM policy](https://jellyfin.org/docs/general/contributing/llm-policies/).
+> **This is not an official Jellyfin project.** Hearth is an independent fork. The changes were developed predominantly with the help of an LLM (Claude by Anthropic) and tested on a Fire TV Stick 4K and an Android phone; commits are marked with `Co-Authored-By: Claude`. See the [Jellyfin LLM policy](https://jellyfin.org/docs/general/contributing/llm-policies/).
 
 ## License and credits
 
@@ -22,12 +22,14 @@ This repository doesn't contain the app's source code. It contains only the chan
 
 ## Patches
 
-1. **Separate package and launcher integration**: package `org.jellyfin.mobile.fire` (installs next to the official app), Leanback launcher, banner
+1. **Separate package and launcher integration**: package `io.github.snedik.hearth` (own app id, based on upstream `org.jellyfin.mobile`), Leanback launcher, banner
 2. **TV layout, scaling and focus handling**: TV layout of the web client, viewport/scaling, focus recovery, no battery-optimization prompt on TV
 3. **Remote control in the integrated player**: OK/left/right/up/down, focus highlight, no stacked players
 4. **SyncPlay for the integrated player**: the native player behaves like the web player towards SyncPlay; commands from other devices (play, pause, seek, next episode), join/leave/waiting hints; queue handover when a group is created during playback
 5. **WebView debugging setting** (Settings → Developer)
 6. **Fix integrated player crash** on Android 9 / Fire TV ([PR #2224](https://github.com/jellyfin/jellyfin-android/pull/2224))
+7. **Reduce SyncPlay start lag on Fire TV**: coalesce duplicate player events and raise the skip-to-sync threshold above the native seek latency
+8. **Rename app to Hearth**: own app name, package id, client name and launcher icons/logo (Jellyfin-compatible)
 
 ## Building
 
@@ -43,7 +45,7 @@ signing.key.password=...
 ```
 
 ```bash
-./fire.sh build      # → dist/JellyfinFire-<version>.apk
+./fire.sh build      # → dist/Hearth-<version>.apk
 ```
 
 The original source is cloned into `work/jellyfin-android` (cached and reused on rebuilds), reset to the version from `upstream.conf`, and then patches and overlay are applied.
@@ -80,7 +82,7 @@ cd ../.. && ./fire.sh export
 
 ## CI
 
-`.github/workflows/build.yml` builds the APK on every push to `main`, for pull requests and manually (Actions → Build → Run workflow), and attaches it to the run as the **JellyfinFire** artifact. A tag `v*` (e.g. `v2.7.3-fire1`) additionally creates a GitHub release with the APK.
+`.github/workflows/build.yml` builds the APK on every push to `main`, for pull requests and manually (Actions → Build → Run workflow), and attaches it to the run as the **Hearth** artifact. A tag `v*` (e.g. `v2.7.3-fire1`) additionally creates a GitHub release with the APK.
 
 The signing key only exists as encrypted repository secrets (Settings → Secrets and variables → Actions):
 

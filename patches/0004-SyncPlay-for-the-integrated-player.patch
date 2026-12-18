@@ -1,14 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Snedik <cedric@grein.io>
 Date: Tue, 3 Nov 2026 21:52:32 +0100
-Subject: [PATCH 4/6] SyncPlay for the integrated player
+Subject: [PATCH 4/8] SyncPlay for the integrated player
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
 ---
- app/src/main/assets/native/ExoPlayerPlugin.js | 331 +++++++++++++++++-
+ app/src/main/assets/native/ExoPlayerPlugin.js | 380 +++++++++++++++++-
  .../java/org/jellyfin/mobile/app/AppModule.kt |   3 +-
  .../jellyfin/mobile/bridge/NativePlayer.kt    |  15 +
- .../jellyfin/mobile/player/PlayerViewModel.kt | 158 ++++++++-
+ .../jellyfin/mobile/player/PlayerViewModel.kt | 158 +++++++-
  .../mobile/player/interaction/PlayerEvent.kt  |   3 +
  .../interaction/PlayerMediaSessionCallback.kt |  14 +-
  .../interaction/PlayerWebPreferences.kt       |   2 +
@@ -16,13 +16,13 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
  .../mobile/webapp/WebappFunctionChannel.kt    |   5 +-
  app/src/main/res/values-de/strings.xml        |   6 +
  app/src/main/res/values/strings.xml           |   6 +
- 11 files changed, 534 insertions(+), 22 deletions(-)
+ 11 files changed, 583 insertions(+), 22 deletions(-)
 
 diff --git a/app/src/main/assets/native/ExoPlayerPlugin.js b/app/src/main/assets/native/ExoPlayerPlugin.js
-index 133d0ebf..fe3a062a 100644
+index 133d0ebf..a93f4225 100644
 --- a/app/src/main/assets/native/ExoPlayerPlugin.js
 +++ b/app/src/main/assets/native/ExoPlayerPlugin.js
-@@ -20,21 +20,254 @@ export class ExoPlayerPlugin {
+@@ -20,21 +20,303 @@ export class ExoPlayerPlugin {
          this._paused = true;
  
          this._nativePlayer = window['NativePlayer'];
@@ -57,6 +57,21 @@ index 133d0ebf..fe3a062a 100644
 +            setTimeout(() => this._patchCreateSyncPlayGroup(), 1000);
 +            return;
 +        }
++
++        this._patchLegacyCreateSyncPlayGroup(apiClient);
++
++        // Newer web clients create groups through the generated SDK (axios) instead of the legacy ApiClient
++        const sdk = apiClient._sdk;
++        if (sdk && !this._patchSdkCreateSyncPlayGroup(apiClient, sdk)) {
++            // The SDK instance may not be fully initialized yet
++            setTimeout(() => this._patchCreateSyncPlayGroup(), 1000);
++        }
++    }
++
++    /**
++     * Patches group creation of the legacy ApiClient used by the legacy web interface.
++     */
++    _patchLegacyCreateSyncPlayGroup(apiClient) {
 +        const proto = Object.getPrototypeOf(apiClient);
 +        const originalCreateGroup = proto.createSyncPlayGroup;
 +        if (!originalCreateGroup || originalCreateGroup._nativePatched) return;
@@ -69,24 +84,58 @@ index 133d0ebf..fe3a062a 100644
 +            // Outside of SyncPlay, only the native player knows the playing item and position, which it reports
 +            const nowPlaying = plugin._getReportedPlayback(this);
 +            return originalCreateGroup.call(this, options).then(async (result) => {
-+                const playback = await nowPlaying;
-+                if (playback) {
-+                    let queue = plugin._playlistItemIds || [];
-+                    let index = queue.indexOf(playback.itemId);
-+                    if (index < 0) {
-+                        queue = [playback.itemId];
-+                        index = 0;
-+                    }
-+                    this.requestSyncPlaySetNewQueue({
-+                        PlayingQueue: queue,
-+                        PlayingItemPosition: index,
-+                        StartPositionTicks: playback.positionTicks,
-+                    });
-+                }
++                await plugin._handOverPlayback(this, await nowPlaying);
 +                return result;
 +            });
 +        };
 +        proto.createSyncPlayGroup._nativePatched = true;
++    }
++
++    /**
++     * Patches group creation of the generated SDK used by the modern web interface. Its generated API calls
++     * are not routed through the legacy ApiClient, so intercept the successful request on its axios instance.
++     * @returns {boolean} Whether the SDK is patched.
++     */
++    _patchSdkCreateSyncPlayGroup(apiClient, sdk) {
++        const axiosInstance = sdk.axiosInstance;
++        if (!axiosInstance?.interceptors?.response) return false;
++
++        if (axiosInstance._nativeSyncPlayCreatePatched) return true;
++        axiosInstance._nativeSyncPlayCreatePatched = true;
++
++        const plugin = this;
++        axiosInstance.interceptors.response.use((response) => {
++            const request = response?.config;
++            const method = (request?.method || '').toLowerCase();
++            if (method === 'post' && /\/SyncPlay\/New(?:[?#]|$)/i.test(String(request?.url || ''))) {
++                plugin._handOverPlayback(apiClient);
++            }
++            return response;
++        });
++        return true;
++    }
++
++    /**
++     * Hands the currently playing item and playlist over to a newly created SyncPlay group.
++     */
++    async _handOverPlayback(apiClient, playback) {
++        if (!playback) {
++            if (!this._currentItem) return;
++            playback = await this._getReportedPlayback(apiClient);
++        }
++        if (!playback) return;
++
++        let queue = this._playlistItemIds || [];
++        let index = queue.indexOf(playback.itemId);
++        if (index < 0) {
++            queue = [playback.itemId];
++            index = 0;
++        }
++        apiClient.requestSyncPlaySetNewQueue({
++            PlayingQueue: queue,
++            PlayingItemPosition: index,
++            StartPositionTicks: playback.positionTicks,
++        });
 +    }
 +
 +    /**
@@ -277,7 +326,7 @@ index 133d0ebf..fe3a062a 100644
      }
  
      shuffle(item) {}
-@@ -54,9 +287,7 @@ export class ExoPlayerPlugin {
+@@ -54,9 +336,7 @@ export class ExoPlayerPlugin {
      }
  
      canPlayItem(item, playOptions) {
@@ -288,7 +337,7 @@ index 133d0ebf..fe3a062a 100644
      }
  
      async stop(destroyPlayer) {
-@@ -72,16 +303,31 @@ export class ExoPlayerPlugin {
+@@ -72,16 +352,31 @@ export class ExoPlayerPlugin {
      previousTrack() {}
  
      seek(ticks) {
@@ -320,7 +369,7 @@ index 133d0ebf..fe3a062a 100644
      duration(val) {
          return null;
      }
-@@ -123,12 +369,12 @@ export class ExoPlayerPlugin {
+@@ -123,12 +418,12 @@ export class ExoPlayerPlugin {
      }
  
      pause() {
@@ -335,7 +384,7 @@ index 133d0ebf..fe3a062a 100644
          this._nativePlayer.resumePlayer();
      }
  
-@@ -140,6 +386,31 @@ export class ExoPlayerPlugin {
+@@ -140,6 +435,31 @@ export class ExoPlayerPlugin {
          }
      }
  
@@ -367,7 +416,7 @@ index 133d0ebf..fe3a062a 100644
      canSetAudioStreamIndex() {
          return false;
      }
-@@ -153,13 +424,55 @@ export class ExoPlayerPlugin {
+@@ -153,13 +473,55 @@ export class ExoPlayerPlugin {
      async changeSubtitleStream(index) {}
  
      getPlaylist() {

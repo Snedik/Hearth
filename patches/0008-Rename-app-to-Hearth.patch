@@ -1,0 +1,2181 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Snedik <noreply.7723@gmail.com>
+Date: Fri, 18 Dec 2026 08:56:39 +0100
+Subject: [PATCH 8/8] Rename app to Hearth
+
+Use an own brand name, package id and client name instead of Jellyfin
+branding. Replaces all user-visible Jellyfin references in the bundled
+translations and the client name reported to the server.
+---
+ app/build.gradle.kts                                   |  6 +++---
+ .../main/java/org/jellyfin/mobile/utils/Constants.kt   |  2 +-
+ app/src/main/res/values-ar/strings.xml                 |  8 ++++----
+ app/src/main/res/values-az/strings.xml                 |  8 ++++----
+ app/src/main/res/values-b+es+419/strings.xml           |  6 +++---
+ app/src/main/res/values-b+yue+Hant/strings.xml         |  8 ++++----
+ app/src/main/res/values-be/strings.xml                 |  8 ++++----
+ app/src/main/res/values-bn-rBD/strings.xml             |  4 ++--
+ app/src/main/res/values-ca/strings.xml                 |  8 ++++----
+ app/src/main/res/values-cs/strings.xml                 |  8 ++++----
+ app/src/main/res/values-da/strings.xml                 |  8 ++++----
+ app/src/main/res/values-de/strings.xml                 |  8 ++++----
+ app/src/main/res/values-el/strings.xml                 |  6 +++---
+ app/src/main/res/values-en-rGB/strings.xml             |  8 ++++----
+ app/src/main/res/values-eo/strings.xml                 |  4 ++--
+ app/src/main/res/values-es-rAR/strings.xml             |  6 +++---
+ app/src/main/res/values-es-rMX/strings.xml             |  6 +++---
+ app/src/main/res/values-es/strings.xml                 | 10 +++++-----
+ app/src/main/res/values-et/strings.xml                 |  6 +++---
+ app/src/main/res/values-eu/strings.xml                 | 10 +++++-----
+ app/src/main/res/values-fa/strings.xml                 |  6 +++---
+ app/src/main/res/values-fi/strings.xml                 |  6 +++---
+ app/src/main/res/values-fo/strings.xml                 |  8 ++++----
+ app/src/main/res/values-fr/strings.xml                 |  8 ++++----
+ app/src/main/res/values-hr/strings.xml                 |  8 ++++----
+ app/src/main/res/values-hu/strings.xml                 |  8 ++++----
+ app/src/main/res/values-in/strings.xml                 |  8 ++++----
+ app/src/main/res/values-it/strings.xml                 |  8 ++++----
+ app/src/main/res/values-iw/strings.xml                 |  8 ++++----
+ app/src/main/res/values-ja/strings.xml                 |  8 ++++----
+ app/src/main/res/values-ka/strings.xml                 |  6 +++---
+ app/src/main/res/values-kk/strings.xml                 |  4 ++--
+ app/src/main/res/values-ko/strings.xml                 |  6 +++---
+ app/src/main/res/values-lt/strings.xml                 |  8 ++++----
+ app/src/main/res/values-lv/strings.xml                 |  6 +++---
+ app/src/main/res/values-mk/strings.xml                 |  6 +++---
+ app/src/main/res/values-mn/strings.xml                 |  6 +++---
+ app/src/main/res/values-nb-rNO/strings.xml             |  6 +++---
+ app/src/main/res/values-nl/strings.xml                 |  8 ++++----
+ app/src/main/res/values-pl/strings.xml                 |  8 ++++----
+ app/src/main/res/values-pt-rBR/strings.xml             |  8 ++++----
+ app/src/main/res/values-pt-rPT/strings.xml             |  8 ++++----
+ app/src/main/res/values-pt/strings.xml                 |  6 +++---
+ app/src/main/res/values-ro/strings.xml                 |  8 ++++----
+ app/src/main/res/values-ru/strings.xml                 |  8 ++++----
+ app/src/main/res/values-sk/strings.xml                 |  8 ++++----
+ app/src/main/res/values-sl/strings.xml                 |  6 +++---
+ app/src/main/res/values-sq/strings.xml                 |  6 +++---
+ app/src/main/res/values-sr/strings.xml                 |  8 ++++----
+ app/src/main/res/values-sv/strings.xml                 |  8 ++++----
+ app/src/main/res/values-ta/strings.xml                 |  2 +-
+ app/src/main/res/values-te/strings.xml                 |  4 ++--
+ app/src/main/res/values-th/strings.xml                 |  4 ++--
+ app/src/main/res/values-tl/strings.xml                 |  4 ++--
+ app/src/main/res/values-tr/strings.xml                 |  8 ++++----
+ app/src/main/res/values-uk/strings.xml                 |  8 ++++----
+ app/src/main/res/values-vi/strings.xml                 |  8 ++++----
+ app/src/main/res/values-zh-rCN/strings.xml             |  8 ++++----
+ app/src/main/res/values-zh-rTW/strings.xml             |  6 +++---
+ app/src/main/res/values/colors.xml                     |  2 +-
+ app/src/main/res/values/strings.xml                    |  8 ++++----
+ app/src/main/res/values/strings_donottranslate.xml     |  4 ++--
+ 62 files changed, 209 insertions(+), 209 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 402833c8..fba19a3d 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -31,6 +31,8 @@ android {
+     compileSdk = libs.versions.android.compileSdk.get().toInt()
+ 
+     defaultConfig {
++        // Own package id, separate from the upstream app
++        applicationId = "io.github.snedik.hearth"
+         minSdk = libs.versions.android.minSdk.get().toInt()
+         targetSdk = libs.versions.android.targetSdk.get().toInt()
+         versionName = project.getVersionName()
+@@ -62,8 +64,6 @@ android {
+ 
+     buildTypes {
+         getByName("release") {
+-            // Separate package, so it can be installed next to the official Jellyfin app
+-            applicationIdSuffix = ".fire"
+             isMinifyEnabled = true
+             isShrinkResources = true
+ 
+@@ -124,7 +124,7 @@ android {
+     }
+ }
+ 
+-base.archivesName.set("jellyfin-android-v${project.getVersionName()}")
++base.archivesName.set("hearth-v${project.getVersionName()}")
+ 
+ dependencies {
+     val proprietaryImplementation by configurations
+diff --git a/app/src/main/java/org/jellyfin/mobile/utils/Constants.kt b/app/src/main/java/org/jellyfin/mobile/utils/Constants.kt
+index 4d8b8487..63082479 100644
+--- a/app/src/main/java/org/jellyfin/mobile/utils/Constants.kt
++++ b/app/src/main/java/org/jellyfin/mobile/utils/Constants.kt
+@@ -8,7 +8,7 @@ import org.jellyfin.mobile.BuildConfig
+ @Suppress("MagicNumber")
+ object Constants {
+     // App Info
+-    const val APP_INFO_NAME = "Jellyfin for Android"
++    const val APP_INFO_NAME = "Hearth for Android"
+     const val APP_INFO_VERSION: String = BuildConfig.VERSION_NAME
+ 
+     // Webapp constants
+diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
+index ee636d66..4b3a4db8 100644
+--- a/app/src/main/res/values-ar/strings.xml
++++ b/app/src/main/res/values-ar/strings.xml
+@@ -39,7 +39,7 @@
+     <string name="pref_music_notification_always_dismissible_summary_on">الاشعار يمكن اخفاءه دائماً، حتى لو كان المشغل يعمل</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">الإشعار يمكن صرفه فقط عند إيقاف التشغيل مؤقتًا</string>
+     <string name="pref_category_music_player">مشغل الموسيقى</string>
+-    <string name="activity_name_settings">إعدادات Jellyfin</string>
++    <string name="activity_name_settings">إعدادات Hearth</string>
+     <string name="external_player_invalid_player">لم يتم تحديد مشغل خارجي صالح. تعطيل تتبع التشغيل.</string>
+     <string name="external_player_unknown_error">خطأ غير معروف في المشغل الخارجي. تعطيل تتبع التشغيل.</string>
+     <string name="external_player_not_supported_yet">تتبع التشغيل غير مدعوم في المشغل الخارجي المختار حاليا. اتصل بالمطورين لمحاولة إضافة دعم لها.</string>
+@@ -59,7 +59,7 @@
+     <string name="notification_action_rewind">الإرجاع</string>
+     <string name="notification_action_previous">السابق</string>
+     <string name="music_notification_channel_description">تستخدم للتحكم في تشغيل الموسيقى</string>
+-    <string name="music_notification_channel">مشغل موسيقى Jellyfin</string>
++    <string name="music_notification_channel">مشغل موسيقى Hearth</string>
+     <string name="media_service_car_item_no_title">بلا عنوان</string>
+     <string name="media_service_car_section_genres">الأنواع</string>
+     <string name="media_service_car_section_songs">الأغاني</string>
+@@ -109,7 +109,7 @@
+     <string name="bluetooth_permission_title">السماح بتشغيل البلوتوث؟</string>
+     <string name="bluetooth_permission_continue">تابع</string>
+     <string name="bluetooth_permission_granted">تم السماح لتشغيل البلوتوث</string>
+-    <string name="bluetooth_permission_message">للتنبه عند اقطاع الاتصال بالسماعات، التطبيق يحتاج للسماح بتشغيل البلوتوث. على الأندرويد هذه الخاصية تسمى السماح بالاتصال بالأجهزة القريبة Access to Nearby Devices و يحذر أن أجهزة البلوتوث ممكن أن تستخدم للحصول على معلومات الموقع الحالي. لكن Jellyfin لن يستخدم هذه الخاصية أبدا للحصول على موقعك.</string>
++    <string name="bluetooth_permission_message">للتنبه عند اقطاع الاتصال بالسماعات، التطبيق يحتاج للسماح بتشغيل البلوتوث. على الأندرويد هذه الخاصية تسمى السماح بالاتصال بالأجهزة القريبة Access to Nearby Devices و يحذر أن أجهزة البلوتوث ممكن أن تستخدم للحصول على معلومات الموقع الحالي. لكن Hearth لن يستخدم هذه الخاصية أبدا للحصول على موقعك.</string>
+     <string name="wifi_only_summary">سيتم تنزيل الوسائط عبر الواي فاي فقط.</string>
+     <string name="mobile_data_summary">سيتم تنزيل الوسائط عبر الواي فاي والبيانات الخلوية.</string>
+     <string name="mobile_data_and_roaming_summary">سيتم تنزيل الوسائط عبر الواي فاي والبيانات الخلوية وشبكة التجوال.</string>
+@@ -142,7 +142,7 @@
+     <string name="network_buffer_extra_large_description">أقصى حجم للتخزين المؤقت، مخصص للاتصالات البطيئة أو عبر الأقمار الصناعية</string>
+     <string name="media_service_unknown_page">صفحة مجهولة</string>
+     <string name="media_service_no_items">تعذر العثور على العناصر</string>
+-    <string name="media_service_auth_expired">يرجى فتح التطبيق من هاتفك و الولوج إلى خادم Jellyfin الخاص بك.</string>
++    <string name="media_service_auth_expired">يرجى فتح التطبيق من هاتفك و الولوج إلى خادم Hearth الخاص بك.</string>
+     <string name="media_service_invalid_id">تعريف عنصر خاطئ</string>
+     <string name="media_service_car_section_favorites">المفضلة</string>
+     <string name="media_service_car_section_audiobooks">كتب صوتية</string>
+diff --git a/app/src/main/res/values-az/strings.xml b/app/src/main/res/values-az/strings.xml
+index f7afe716..96da7a64 100644
+--- a/app/src/main/res/values-az/strings.xml
++++ b/app/src/main/res/values-az/strings.xml
+@@ -23,7 +23,7 @@
+     <string name="available_servers_title">Tapılan serverlər</string>
+     <string name="button_use_different_server">Fərqli server istifadə edin</string>
+     <string name="bluetooth_permission_title">Bluetooth istifadəsinə icazə verilsin?</string>
+-    <string name="bluetooth_permission_message">Simsiz qulaqlıqların və ya dinamiklərin bağlantısının kəsildiyini aşkar etmək üçün tətbiqin Bluetooth girişinə ehtiyacı var. Android sistemində bu icazə “yaxınlıqdakı cihazlara giriş” kimi göstərilir və Bluetooth cihazlarından istifadə etməklə cari məkanın təxmin edilə biləcəyi barədə xəbərdarlıq edilir. Lakin Jellyfin tətbiqi bu icazədən heç vaxt məkanınızı müəyyən etmək üçün istifadə etməyəcək.</string>
++    <string name="bluetooth_permission_message">Simsiz qulaqlıqların və ya dinamiklərin bağlantısının kəsildiyini aşkar etmək üçün tətbiqin Bluetooth girişinə ehtiyacı var. Android sistemində bu icazə “yaxınlıqdakı cihazlara giriş” kimi göstərilir və Bluetooth cihazlarından istifadə etməklə cari məkanın təxmin edilə biləcəyi barədə xəbərdarlıq edilir. Lakin Hearth tətbiqi bu icazədən heç vaxt məkanınızı müəyyən etmək üçün istifadə etməyəcək.</string>
+     <string name="bluetooth_permission_continue">Davam edin</string>
+     <string name="bluetooth_permission_granted">Bluetooth girişinə icazə verildi</string>
+     <string name="battery_optimizations_message">Ekran söndürüldükdə media oxutmasının davam etməsi üçün batareya optimizasiyalarını deaktiv edin.</string>
+@@ -41,7 +41,7 @@
+     <string name="media_service_item_not_found">Media elementi tapılmadı</string>
+     <string name="media_service_unknown_page">Səhifə tapılmadı</string>
+     <string name="media_service_no_items">Heç bir element tapılmadı</string>
+-    <string name="media_service_auth_expired">Jellyfin serverinizə daxil olmaq üçün zəhmət olmasa tətbiqi telefonunuzda açın.</string>
++    <string name="media_service_auth_expired">Hearth serverinizə daxil olmaq üçün zəhmət olmasa tətbiqi telefonunuzda açın.</string>
+     <string name="media_service_invalid_id">Element ID-si etibarsızdır</string>
+     <string name="media_service_car_section_recents">Son oxudulanlar</string>
+     <string name="media_service_car_section_favorites">Sevimlilər</string>
+@@ -52,7 +52,7 @@
+     <string name="media_service_car_section_genres">Janrlar</string>
+     <string name="media_service_car_section_playlists">Oxutma siyahıları</string>
+     <string name="media_service_car_item_no_title">Başlıq yoxdur</string>
+-    <string name="music_notification_channel">Jellyfin Musiqi Oxuducusu</string>
++    <string name="music_notification_channel">Hearth Musiqi Oxuducusu</string>
+     <string name="music_notification_channel_description">Musiqi oxutma idarəetmələri üçün istifadə olunur</string>
+     <string name="notification_action_previous">Əvvəlki</string>
+     <string name="notification_action_rewind">Geri sar</string>
+@@ -80,7 +80,7 @@
+     <string name="external_player_not_supported_yet">Seçilmiş xarici pleyer hələ oxutma izlənməsini dəstəkləmir. Bu dəstəyin əlavə edilməsi üçün tərtibatçılarla əlaqə saxlaya bilərsiniz</string>
+     <string name="external_player_invalid_player">Uyğun xarici pleyer seçilmədiyi üçün oxutma izlənməsi söndürülüb.</string>
+     <string name="external_player_unknown_error">Xarici pleyerdə naməlum xəta baş verdi. Oxutma izlənməsi deaktiv edilib.</string>
+-    <string name="activity_name_settings">Jellyfin Parametrləri</string>
++    <string name="activity_name_settings">Hearth Parametrləri</string>
+     <string name="pref_category_music_player">Musiqi oxuducusu</string>
+     <string name="pref_music_notification_always_dismissible_title">Bağlana bilən pleyer bildirişi</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">Bildiriş yalnız oxutma fasiləyə verildikdə bağlana bilər</string>
+diff --git a/app/src/main/res/values-b+es+419/strings.xml b/app/src/main/res/values-b+es+419/strings.xml
+index 517c3a0f..9c10f4f8 100644
+--- a/app/src/main/res/values-b+es+419/strings.xml
++++ b/app/src/main/res/values-b+es+419/strings.xml
+@@ -11,7 +11,7 @@
+     <string name="host_input_hint">Servidor</string>
+     <string name="connect_to_server_title">Conectar al servidor</string>
+     <string name="pref_category_music_player">Reproductor de música</string>
+-    <string name="activity_name_settings">Configuración de Jellyfin</string>
++    <string name="activity_name_settings">Configuración de Hearth</string>
+     <string name="playback_info_and_x_more">...y %d más</string>
+     <string name="playback_info_audio_streams">Flujos de audio</string>
+     <string name="playback_info_video_streams">Transmisiones de vídeo</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">Reproductor MPV</string>
+     <string name="external_player_app">Reproductor de video externo</string>
+     <string name="music_notification_channel_description">Se utiliza para controlar la reproducción de música</string>
+-    <string name="music_notification_channel">Reproductor de música de Jellyfin</string>
++    <string name="music_notification_channel">Reproductor de música de Hearth</string>
+     <string name="media_service_car_item_no_title">Sin título</string>
+     <string name="media_service_car_section_genres">Géneros</string>
+     <string name="media_service_car_section_songs">Canciones</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Especial</string>
+     <string name="media_service_unknown_page">Paágina desconocida</string>
+     <string name="media_service_no_items">No se encontraron ítems</string>
+-    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para ingresar a tu servidor Jellyfin.</string>
++    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para ingresar a tu servidor Hearth.</string>
+     <string name="media_service_invalid_id">ID de item inválido</string>
+     <string name="media_service_car_section_favorites">Favoritos</string>
+     <string name="media_service_car_section_audiobooks">Audiolibros</string>
+diff --git a/app/src/main/res/values-b+yue+Hant/strings.xml b/app/src/main/res/values-b+yue+Hant/strings.xml
+index 2c613a9c..870a499b 100644
+--- a/app/src/main/res/values-b+yue+Hant/strings.xml
++++ b/app/src/main/res/values-b+yue+Hant/strings.xml
+@@ -22,7 +22,7 @@
+     <string name="available_servers_title">可用伺服器</string>
+     <string name="button_use_different_server">使用其他伺服器</string>
+     <string name="bluetooth_permission_title">允許存取藍牙？</string>
+-    <string name="bluetooth_permission_message">為咗偵測無線耳機或喇叭幾時斷開連線，本程式需要存取藍牙。喺 Android 系統，呢項權限被描述為「存取鄰近裝置」，並會警告話藍牙裝置可以用嚟推算目前位置。不過，Jellyfin 絕對唔會利用呢項權限嚟偵測你嘅位置。</string>
++    <string name="bluetooth_permission_message">為咗偵測無線耳機或喇叭幾時斷開連線，本程式需要存取藍牙。喺 Android 系統，呢項權限被描述為「存取鄰近裝置」，並會警告話藍牙裝置可以用嚟推算目前位置。不過，Hearth 絕對唔會利用呢項權限嚟偵測你嘅位置。</string>
+     <string name="bluetooth_permission_continue">繼續</string>
+     <string name="bluetooth_permission_granted">已取得藍牙權限</string>
+     <string name="battery_optimizations_message">唔該停用電池最佳化，以確保螢幕關閉時依然正常播放媒體。</string>
+@@ -44,7 +44,7 @@
+     <string name="media_service_car_section_songs">歌曲</string>
+     <string name="media_service_car_section_genres">曲風</string>
+     <string name="media_service_car_item_no_title">無標題</string>
+-    <string name="music_notification_channel">Jellyfin 音樂播放器</string>
++    <string name="music_notification_channel">Hearth 音樂播放器</string>
+     <string name="music_notification_channel_description">用於音樂播放控制</string>
+     <string name="notification_action_previous">上一首</string>
+     <string name="notification_action_rewind">倒放</string>
+@@ -72,7 +72,7 @@
+     <string name="external_player_not_supported_yet">所選嘅外部播放器暫時唔支援播放進度追蹤。請聯絡開發者嘗試加入支援。</string>
+     <string name="external_player_invalid_player">未選擇有效嘅外部播放器。播放進度追蹤已停用。</string>
+     <string name="external_player_unknown_error">外部播放器發生未知錯誤。播放進度追蹤已停用。</string>
+-    <string name="activity_name_settings">Jellyfin 設定</string>
++    <string name="activity_name_settings">Hearth 設定</string>
+     <string name="pref_category_music_player">音樂播放器</string>
+     <string name="pref_music_notification_always_dismissible_title">可清除嘅播放器通知</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">只有喺暫停播放嗰陣先至可以清除通知</string>
+@@ -135,7 +135,7 @@
+     <string name="network_buffer_extra_large_description">最大緩衝，針對慢速或衛星連線而設</string>
+     <string name="media_service_unknown_page">未知頁面</string>
+     <string name="media_service_no_items">搵唔到任何項目</string>
+-    <string name="media_service_auth_expired">請喺手機開啟應用程式，登入你嘅 Jellyfin 伺服器。</string>
++    <string name="media_service_auth_expired">請喺手機開啟應用程式，登入你嘅 Hearth 伺服器。</string>
+     <string name="media_service_invalid_id">項目 ID 無效</string>
+     <string name="media_service_car_section_favorites">經常心水</string>
+     <string name="media_service_car_section_audiobooks">有聲書</string>
+diff --git a/app/src/main/res/values-be/strings.xml b/app/src/main/res/values-be/strings.xml
+index 1347cb44..5c21792b 100644
+--- a/app/src/main/res/values-be/strings.xml
++++ b/app/src/main/res/values-be/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="download_no_storage_permission">Немагчыма загрузіць файлы без дазволу на захоўванне</string>
+     <string name="media_service_car_section_recents">Нядаўна прайгравалася</string>
+     <string name="media_service_car_section_songs">Песні</string>
+-    <string name="music_notification_channel">Музычны прайгравальнік Jellyfin</string>
++    <string name="music_notification_channel">Музычны прайгравальнік Hearth</string>
+     <string name="media_service_car_section_artists">Выканаўцы</string>
+     <string name="notification_action_next">Далей</string>
+     <string name="external_player_mx_player_pro">Прайгравальнік MX Player Pro</string>
+@@ -85,7 +85,7 @@
+     <string name="pref_download_location">Месца для спамповак</string>
+     <string name="pref_category_downloads">Спампоўкі</string>
+     <string name="pref_subtitle_style_summary">Вы можаце змяніць стыль субцітраў у наладах Android</string>
+-    <string name="activity_name_settings">Налады Jellyfin</string>
++    <string name="activity_name_settings">Налады Hearth</string>
+     <string name="external_player_unknown_error">Невядомая памылка знешняга прайгравальніка. Адсочванне прайгравання адключана.</string>
+     <string name="external_player_system_default_description">Дазвольце сістэме выбар прайгравальніка, некаторыя прайгравальнікі могуць быць не цалкам сумяшчальныя.</string>
+     <string name="external_player_not_supported_yet">Адсочванне прайгравання пакуль не падтрымліваецца ў выбраным знешнім прайгравальніку. Звяжыцеся з распрацоўшчыкамі, каб паспрабаваць дадаць падтрымку.</string>
+@@ -106,7 +106,7 @@
+     <string name="external_player_mx_player_pro_description">Платная версія MX Player, якая забяспечвае бесперапыннае прайграванне відэа.</string>
+     <string name="bluetooth_permission_continue">Працягнуць</string>
+     <string name="bluetooth_permission_title">Дазволіць доступ па Bluetooth\?</string>
+-    <string name="bluetooth_permission_message">Каб вызначыць, калі бесправадныя навушнікі або калонкі адлучаны, праграме патрабуецца доступ па Bluetooth. На Android гэты дазвол апісваецца як доступ да прылад паблізу і папярэджвае, што прылады Bluetooth можна выкарыстоўваць для вызначэння бягучага месцазнаходжання. Аднак праграма Jellyfin ніколі не будзе выкарыстоўваць гэты дазвол для вызначэння вашага месцазнаходжання.</string>
++    <string name="bluetooth_permission_message">Каб вызначыць, калі бесправадныя навушнікі або калонкі адлучаны, праграме патрабуецца доступ па Bluetooth. На Android гэты дазвол апісваецца як доступ да прылад паблізу і папярэджвае, што прылады Bluetooth можна выкарыстоўваць для вызначэння бягучага месцазнаходжання. Аднак праграма Hearth ніколі не будзе выкарыстоўваць гэты дазвол для вызначэння вашага месцазнаходжання.</string>
+     <string name="bluetooth_permission_granted">Быў дадзены дазвол Bluetooth</string>
+     <string name="wifi_only_summary">Мультымедыя будзе спампоўвацца толькі праз Wi-Fi.</string>
+     <string name="mobile_data_and_roaming_summary">Мультымедыя будзе спампоўвацца праз Wi-Fi, мабільную сетку і сетку ў роўмінгу.</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Спецвыпускі</string>
+     <string name="media_service_unknown_page">Невядомая старонка</string>
+     <string name="media_service_no_items">Элементаў не знойдзена</string>
+-    <string name="media_service_auth_expired">Адкрыйце праграму на тэлефоне, каб увайсці на сервер Jellyfin.</string>
++    <string name="media_service_auth_expired">Адкрыйце праграму на тэлефоне, каб увайсці на сервер Hearth.</string>
+     <string name="media_service_car_section_favorites">Абранае</string>
+     <string name="media_service_car_section_audiobooks">Аўдыякнігі</string>
+     <string name="media_service_car_section_playlists">Плэй-лісты</string>
+diff --git a/app/src/main/res/values-bn-rBD/strings.xml b/app/src/main/res/values-bn-rBD/strings.xml
+index 1ab82a4f..ebe3364a 100644
+--- a/app/src/main/res/values-bn-rBD/strings.xml
++++ b/app/src/main/res/values-bn-rBD/strings.xml
+@@ -52,7 +52,7 @@
+     <string name="media_service_car_section_artists">শিল্পীগণ</string>
+     <string name="pref_category_music_player">মিউজিক প্লেয়ার</string>
+     <string name="media_service_car_item_no_title">টাইটেল নেই</string>
+-    <string name="music_notification_channel">Jellyfin মিউজিক প্লেয়ার</string>
++    <string name="music_notification_channel">Hearth মিউজিক প্লেয়ার</string>
+     <string name="playback_info_audio_streams">অডিও স্ট্রিম</string>
+     <string name="music_notification_channel_description">মিউজিক প্লে নিয়ন্ত্রণের জন্য ব্যবহৃত</string>
+     <string name="dialog_button_close_app">অ্যাপ ক্লোজ করুন</string>
+@@ -79,7 +79,7 @@
+     <string name="external_player_not_supported_yet">নির্বাচিত বাহ্যিক প্লেয়ারে প্লেব্যাক ট্র্যাকিং এখনও সমর্থিত নয়। এটির জন্য সমর্থন যোগ করার চেষ্টা করতে ডেভেলপারদের সাথে যোগাযোগ করুন।</string>
+     <string name="external_player_invalid_player">কোনো সঠিক বাহ্যিক প্লেয়ার নির্বাচন করা হয়নি। প্লেব্যাক ট্র্যাকিং বন্ধ করা হয়েছে।</string>
+     <string name="external_player_unknown_error">বাহ্যিক প্লেয়ারে অজানা ত্রুটি দেখা দিয়েছে। প্লেব্যাক ট্র্যাকিং বন্ধ করা হয়েছে।</string>
+-    <string name="activity_name_settings">Jellyfin সেটিংস</string>
++    <string name="activity_name_settings">Hearth সেটিংস</string>
+     <string name="pref_music_notification_always_dismissible_title">বাতিলযোগ্য প্লেয়ার নোটিফিকেশন</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">প্লেব্যাক থেমে গেলেই তবেই নোটিফিকেশনটি বাতিল করা যেতে পারে</string>
+     <string name="pref_music_notification_always_dismissible_summary_on">নোটিফিকেশনটি সর্বদা বাতিল করা যেতে পারে, এমনকি মিডিয়া প্লে করার সময়ও</string>
+diff --git a/app/src/main/res/values-ca/strings.xml b/app/src/main/res/values-ca/strings.xml
+index 96a31806..b1d97d6a 100644
+--- a/app/src/main/res/values-ca/strings.xml
++++ b/app/src/main/res/values-ca/strings.xml
+@@ -22,7 +22,7 @@
+     <string name="media_service_car_section_artists">Artistes</string>
+     <string name="media_service_car_section_songs">Cançons</string>
+     <string name="media_service_car_section_genres">Gèneres</string>
+-    <string name="music_notification_channel">Reproductor de música de Jellyfin</string>
++    <string name="music_notification_channel">Reproductor de música de Hearth</string>
+     <string name="notification_action_previous">Anterior</string>
+     <string name="notification_action_play">Reprodueix</string>
+     <string name="notification_action_pause">Atura</string>
+@@ -34,7 +34,7 @@
+     <string name="menu_item_auto">Automàtic</string>
+     <string name="menu_item_software_decoding">Descodificació de programari</string>
+     <string name="external_player_invalid_play_method">Mètode de reproducció no vàlid.</string>
+-    <string name="activity_name_settings">Configuració de Jellyfin</string>
++    <string name="activity_name_settings">Configuració de Hearth</string>
+     <string name="video_player_web">Reproductor web</string>
+     <string name="video_player_external">Reproductor extern</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Iniciar vídeos en mode paisatge en orientació paisatge</string>
+@@ -105,7 +105,7 @@
+     <string name="bluetooth_permission_continue">Continua</string>
+     <string name="bluetooth_permission_title">Autoritzeu la connexió via Bluetooth?</string>
+     <string name="bluetooth_permission_granted">S\'ha concedit el permís Bluetooth</string>
+-    <string name="bluetooth_permission_message">L\'aplicació necessita accés a Bluetooth per a detectar quan els auriculars o altaveus sense fils estan desconnectats. A Android, aquest permís es descriu com a accés a dispositius propers, i adverteix que els dispositius Bluetooth podrien ser utilitzats per a inferir la localització actual. Tot i això, l\'aplicació Jellyfin mai farà servir aquest permís per a detectar la seva ubicació.</string>
++    <string name="bluetooth_permission_message">L\'aplicació necessita accés a Bluetooth per a detectar quan els auriculars o altaveus sense fils estan desconnectats. A Android, aquest permís es descriu com a accés a dispositius propers, i adverteix que els dispositius Bluetooth podrien ser utilitzats per a inferir la localització actual. Tot i això, l\'aplicació Hearth mai farà servir aquest permís per a detectar la seva ubicació.</string>
+     <string name="wifi_only_summary">Els continguts multimèdia només es baixaran mitjançant wifi.</string>
+     <string name="mobile_data_summary">Els continguts multimèdia es descarregaran mitjançant wifi i xarxes mòbils.</string>
+     <string name="mobile_data_and_roaming_summary">Els continguts multimèdia es descarregaran mitjançant wifi, xarxes mòbils i d\'itinerància.</string>
+@@ -141,7 +141,7 @@
+     <string name="media_service_no_items">No s\'han trobat elements</string>
+     <string name="media_service_car_section_favorites">Preferits</string>
+     <string name="media_service_invalid_id">Identificador invàlid d\'element</string>
+-    <string name="media_service_auth_expired">Obriu l\'app del telèfon per a iniciar la sessió al vostre servidor de Jellyfin.</string>
++    <string name="media_service_auth_expired">Obriu l\'app del telèfon per a iniciar la sessió al vostre servidor de Hearth.</string>
+     <plurals name="download_remove_description">
+         <item quantity="one">Desitgeu eliminar %1$s de les descàrregues?</item>
+         <item quantity="many">"Desitgeu eliminar aquestes  %1$d descàrregues?"</item>
+diff --git a/app/src/main/res/values-cs/strings.xml b/app/src/main/res/values-cs/strings.xml
+index a0047ab4..c058bb32 100644
+--- a/app/src/main/res/values-cs/strings.xml
++++ b/app/src/main/res/values-cs/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Přehrávač videa</string>
+     <string name="pref_music_notification_always_dismissible_title">Odstranění oznámení hudebního přehrávače</string>
+     <string name="pref_category_music_player">Přehrávač hudby</string>
+-    <string name="activity_name_settings">Nastavení Jellyfin</string>
++    <string name="activity_name_settings">Nastavení Hearth</string>
+     <string name="menu_item_none">Žádný</string>
+     <string name="playback_info_and_x_more">…a %d dalších</string>
+     <string name="playback_info_audio_streams">Audio proudy</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">MPV</string>
+     <string name="external_player_app">Externí přehrávač</string>
+     <string name="music_notification_channel_description">Používá se pro ovládání přehrávání hudby</string>
+-    <string name="music_notification_channel">Přehrávač hudby Jellyfin</string>
++    <string name="music_notification_channel">Přehrávač hudby Hearth</string>
+     <string name="media_service_car_item_no_title">Bez názvu</string>
+     <string name="media_service_car_section_genres">Žánry</string>
+     <string name="media_service_car_section_songs">Skladby</string>
+@@ -108,7 +108,7 @@
+     <string name="bluetooth_permission_continue">Pokračovat</string>
+     <string name="bluetooth_permission_granted">Oprávnění k Bluetooth bylo uděleno</string>
+     <string name="bluetooth_permission_title">Povolit přístup přes Bluetooth\?</string>
+-    <string name="bluetooth_permission_message">Aby bylo možné zjistit, zda jsou sluchátka nebo reproduktor odpojené, potřebuje aplikace přístup k Bluetooth. V Androidu je toto oprávnění označeno jako přístup k nedalekým zařízením a upozorňuje, že Bluetooth zařízení může být použito k odhadu aktuální polohy. Nicméně aplikace Jellyfin toto oprávnění nikdy nepoužije ke zjištění vaší polohy.</string>
++    <string name="bluetooth_permission_message">Aby bylo možné zjistit, zda jsou sluchátka nebo reproduktor odpojené, potřebuje aplikace přístup k Bluetooth. V Androidu je toto oprávnění označeno jako přístup k nedalekým zařízením a upozorňuje, že Bluetooth zařízení může být použito k odhadu aktuální polohy. Nicméně aplikace Hearth toto oprávnění nikdy nepoužije ke zjištění vaší polohy.</string>
+     <string name="wifi_only_summary">Média budou stažena pouze přes WiFi.</string>
+     <string name="mobile_data_summary">Média budou stažena přes WiFi a mobilní sítě.</string>
+     <string name="mobile_data_and_roaming_summary">Média budou stažena přes WiFi, mobilní sítě a mobilní sítě v roamingu.</string>
+@@ -141,7 +141,7 @@
+     <string name="network_buffer_extra_large_description">Maximální velikost, vhodná pro pomalá nebo satelitní připojení</string>
+     <string name="media_service_unknown_page">Neznámá stránka</string>
+     <string name="media_service_no_items">Nenalezeny žádné položky</string>
+-    <string name="media_service_auth_expired">Pro přihlášení k serveru Jellyfin prosím otevřete aplikaci na vašem telefonu.</string>
++    <string name="media_service_auth_expired">Pro přihlášení k serveru Hearth prosím otevřete aplikaci na vašem telefonu.</string>
+     <string name="media_service_invalid_id">Neplatné ID položky</string>
+     <string name="media_service_car_section_favorites">Oblíbené</string>
+     <string name="media_service_car_section_audiobooks">Audioknihy</string>
+diff --git a/app/src/main/res/values-da/strings.xml b/app/src/main/res/values-da/strings.xml
+index da938d82..359599c2 100644
+--- a/app/src/main/res/values-da/strings.xml
++++ b/app/src/main/res/values-da/strings.xml
+@@ -9,7 +9,7 @@
+     <string name="pref_category_video_player">Videoafspiller</string>
+     <string name="pref_music_notification_always_dismissible_title">Afviselig notifikation fra afspiller</string>
+     <string name="pref_category_music_player">Musikafspiller</string>
+-    <string name="activity_name_settings">Jellyfin-indstillinger</string>
++    <string name="activity_name_settings">Hearth-indstillinger</string>
+     <string name="external_player_unknown_error">Ukendt fejl i den eksterne afspiller. Afspilningssporing er deaktiveret.</string>
+     <string name="external_player_invalid_player">Den valgte eksterne afspiller er ikke understøttet. Afspilningssporing er deaktiveret.</string>
+     <string name="external_player_not_supported_yet">Afspilningsspring understøttes endnu ikke i den valgte eksterne afspiller. Kontakt udvikleren for at få understøttelse til den.</string>
+@@ -28,7 +28,7 @@
+     <string name="notification_action_rewind">Spol tilbage</string>
+     <string name="notification_action_previous">Forrige</string>
+     <string name="music_notification_channel_description">Bruges til kontrol af musikafspilning</string>
+-    <string name="music_notification_channel">Jellyfin Musik afspiller</string>
++    <string name="music_notification_channel">Hearth Musik afspiller</string>
+     <string name="media_service_car_item_no_title">Ingen titel</string>
+     <string name="media_service_car_section_genres">Genrer</string>
+     <string name="media_service_car_section_songs">Sange</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_title">Tillad Bluetooth adgang\?</string>
+     <string name="bluetooth_permission_continue">Fortsæt</string>
+     <string name="bluetooth_permission_granted">Bluetooth-adgang er nu tilladt</string>
+-    <string name="bluetooth_permission_message">For at registrere, når trådløse hovedtelefoner eller højttalere bliver afbrudt, kræver appen Bluetooth-adgang. På Android beskrives denne tilladelse som adgang til enheder i nærheden, og der advares om, at Bluetooth-enheder kan bruges til at udlede den aktuelle placering. Jellyfin-appen vil dog aldrig bruge denne tilladelse til at registrere din placering.</string>
++    <string name="bluetooth_permission_message">For at registrere, når trådløse hovedtelefoner eller højttalere bliver afbrudt, kræver appen Bluetooth-adgang. På Android beskrives denne tilladelse som adgang til enheder i nærheden, og der advares om, at Bluetooth-enheder kan bruges til at udlede den aktuelle placering. Hearth-appen vil dog aldrig bruge denne tilladelse til at registrere din placering.</string>
+     <string name="mobile_data_and_roaming_summary">Medier vil blive downloadet via WiFi, mobil- og roaming-netværk.</string>
+     <string name="wifi_only_summary">Medier vil kun blive downloadet via WiFi.</string>
+     <string name="mobile_data_summary">Medier vil blive downloadet via både WiFi og mobilnetværk.</string>
+@@ -131,7 +131,7 @@
+     <string name="skip_media_segment">Spring over</string>
+     <string name="media_service_unknown_page">Ukendt side</string>
+     <string name="media_service_no_items">Ingenting fundet</string>
+-    <string name="media_service_auth_expired">Åbn appen på din telefon for at logge ind på din Jellyfin-server.</string>
++    <string name="media_service_auth_expired">Åbn appen på din telefon for at logge ind på din Hearth-server.</string>
+     <string name="media_service_invalid_id">Ugyldigt ID</string>
+     <string name="media_service_car_section_favorites">Favoritter</string>
+     <string name="media_service_car_section_audiobooks">Lydbøger</string>
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index 510700d6..76d300ac 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_music_notification_always_dismissible_title">Verwerfbare Player-Benachrichtigung</string>
+     <string name="pref_category_video_player">Videoplayer</string>
+     <string name="pref_category_music_player">Musikplayer</string>
+-    <string name="activity_name_settings">Jellyfin-Einstellungen</string>
++    <string name="activity_name_settings">Hearth-Einstellungen</string>
+     <string name="menu_item_none">Nichts</string>
+     <string name="playback_info_audio_streams">Audiostreams</string>
+     <string name="playback_info_video_streams">Videostreams</string>
+@@ -57,7 +57,7 @@
+     <string name="external_player_mpv_description">Ein einfacher, kleiner und leichtgewichtiger freier Videoplayer. Er unterstützt eine Vielzahl von Medienformaten.</string>
+     <string name="media_service_generic_error">Ein Fehler ist aufgetreten</string>
+     <string name="music_notification_channel_description">Zur Steuerung der Musikwiedergabe verwendet</string>
+-    <string name="music_notification_channel">Jellyfin-Musikplayer</string>
++    <string name="music_notification_channel">Hearth-Musikplayer</string>
+     <string name="media_service_car_item_no_title">Kein Titel</string>
+     <string name="media_service_car_section_genres">Genre</string>
+     <string name="media_service_car_section_songs">Lieder</string>
+@@ -105,7 +105,7 @@
+     <string name="bluetooth_permission_title">Bluetooth-Zugriff erlauben\?</string>
+     <string name="bluetooth_permission_continue">Weiter</string>
+     <string name="bluetooth_permission_granted">Bluetooth-Berechtigung wurde erteilt</string>
+-    <string name="bluetooth_permission_message">Die App benötigt Bluetooth-Zugriff, um zu erkennen, wenn drahtlose Kopfsprecher oder Lautsprecher getrennt werden. In Android wird diese Berechtigung als Zugriff auf Geräte in der Nähe bezeichnet, und es wird gewarnt, dass Bluetooth-Geräte dazu verwendet werden können, den aktuellen Standort zu bestimmen. Allerdings wird die Jellyfin App diese Berechtigung nie dazu nutzen, deinen Standort zu bestimmen.</string>
++    <string name="bluetooth_permission_message">Die App benötigt Bluetooth-Zugriff, um zu erkennen, wenn drahtlose Kopfsprecher oder Lautsprecher getrennt werden. In Android wird diese Berechtigung als Zugriff auf Geräte in der Nähe bezeichnet, und es wird gewarnt, dass Bluetooth-Geräte dazu verwendet werden können, den aktuellen Standort zu bestimmen. Allerdings wird die Hearth-App diese Berechtigung nie dazu nutzen, deinen Standort zu bestimmen.</string>
+     <string name="wifi_only_summary">Medien werden nur über WLAN heruntergeladen.</string>
+     <string name="mobile_data_summary">Medien werden über WLAN und mobile Daten heruntergeladen.</string>
+     <string name="mobile_data_and_roaming_summary">Medien werden über WLAN, mobile Daten und Roaming-Netzwerke heruntergeladen.</string>
+@@ -138,7 +138,7 @@
+     <string name="pref_exoplayer_network_buffer">Wiedergabepuffergröße</string>
+     <string name="media_service_unknown_page">Unbekannte Seite</string>
+     <string name="media_service_no_items">Keine Titel gefunden</string>
+-    <string name="media_service_auth_expired">Bitte öffnen Sie die Jellyfin App auf ihrem Smartphone um sich bei Ihrem Jellyfin Server anzumelden.</string>
++    <string name="media_service_auth_expired">Bitte öffnen Sie die Hearth-App auf Ihrem Smartphone, um sich bei Ihrem Medienserver anzumelden.</string>
+     <string name="media_service_invalid_id">Ungültige Titel ID</string>
+     <string name="media_service_car_section_favorites">Favoriten</string>
+     <string name="media_service_car_section_audiobooks">Audiobücher</string>
+diff --git a/app/src/main/res/values-el/strings.xml b/app/src/main/res/values-el/strings.xml
+index d1a90826..3ccfaeff 100644
+--- a/app/src/main/res/values-el/strings.xml
++++ b/app/src/main/res/values-el/strings.xml
+@@ -49,7 +49,7 @@
+     <string name="media_service_car_section_albums">Άλμπουμ</string>
+     <string name="media_service_car_section_genres">Είδη</string>
+     <string name="media_service_car_item_no_title">Χωρίς τίτλο</string>
+-    <string name="music_notification_channel">Jellyfin Music Player</string>
++    <string name="music_notification_channel">Hearth Music Player</string>
+     <string name="music_notification_channel_description">Χρησιμοποιείται για χειρισμό αναπαραγωγής μουσικής</string>
+     <string name="notification_action_rewind">Πίσω</string>
+     <string name="notification_action_next">Επόμενο</string>
+@@ -61,7 +61,7 @@
+     <string name="menu_item_software_decoding">Αποκωδικοποίηση Λογισμικού</string>
+     <string name="external_player_not_supported_yet">Η παρακολούθηση αναπαραγωγής δεν υποστηρίζεται ακόμη σε επιλεγμένη εξωτερική συσκευή αναπαραγωγής. Επικοινωνήστε με τους προγραμματιστές για να προσπαθήσετε να προσθέσετε υποστήριξη για αυτό.</string>
+     <string name="external_player_invalid_player">Δεν έχει επιλεγεί έγκυρη εξωτερική συσκευή αναπαραγωγής. Η παρακολούθηση αναπαραγωγής είναι απενεργοποιημένη.</string>
+-    <string name="activity_name_settings">Ρυθμίσεις Jellyfin</string>
++    <string name="activity_name_settings">Ρυθμίσεις Hearth</string>
+     <string name="dialog_button_ignore">Παράβλεψη</string>
+     <plurals name="connection_error_prefix">
+         <item quantity="one">Δοκιμάστηκε %d υποψήφιος για εισαγωγή, χωρίς επιτυχία.</item>
+@@ -103,7 +103,7 @@
+     <string name="external_player_system_default_description">Αφήστε το σύστημα να χειριστεί την επιλογή προγράμματος αναπαραγωγής, ορισμένα προγράμματα αναπαραγωγής ενδέχεται να μην είναι πλήρως συμβατά.</string>
+     <string name="pref_category_downloads">Λήψεις</string>
+     <string name="pref_download_location">Τοποθεσία Λήψεων</string>
+-    <string name="bluetooth_permission_message">Για να εντοπίσετε πότε τα ασύρματα ακουστικά ή ηχεία είναι αποσυνδεδεμένα, η εφαρμογή απαιτεί πρόσβαση Bluetooth. Στο Android, αυτή η άδεια περιγράφεται ως πρόσβαση σε κοντινές συσκευές και προειδοποιεί ότι οι συσκευές Bluetooth μπορούν να χρησιμοποιηθούν για να συναχθεί η τρέχουσα τοποθεσία. Ωστόσο, η εφαρμογή Jellyfin δεν θα χρησιμοποιήσει ποτέ αυτήν την άδεια για να εντοπίσει την τοποθεσία σας.</string>
++    <string name="bluetooth_permission_message">Για να εντοπίσετε πότε τα ασύρματα ακουστικά ή ηχεία είναι αποσυνδεδεμένα, η εφαρμογή απαιτεί πρόσβαση Bluetooth. Στο Android, αυτή η άδεια περιγράφεται ως πρόσβαση σε κοντινές συσκευές και προειδοποιεί ότι οι συσκευές Bluetooth μπορούν να χρησιμοποιηθούν για να συναχθεί η τρέχουσα τοποθεσία. Ωστόσο, η εφαρμογή Hearth δεν θα χρησιμοποιήσει ποτέ αυτήν την άδεια για να εντοπίσει την τοποθεσία σας.</string>
+     <string name="bluetooth_permission_granted">Η άδεια Bluetooth παραχωρήθηκε</string>
+     <string name="bluetooth_permission_title">Να επιτρέπεται η πρόσβαση Bluetooth;</string>
+     <string name="bluetooth_permission_continue">Συνέχεια</string>
+diff --git a/app/src/main/res/values-en-rGB/strings.xml b/app/src/main/res/values-en-rGB/strings.xml
+index 5f9d093e..2271fbd7 100644
+--- a/app/src/main/res/values-en-rGB/strings.xml
++++ b/app/src/main/res/values-en-rGB/strings.xml
+@@ -23,7 +23,7 @@
+     <string name="available_servers_title">Available servers</string>
+     <string name="button_use_different_server">Use a different server</string>
+     <string name="bluetooth_permission_title">Allow Bluetooth access?</string>
+-    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Jellyfin app will never use this permission to detect your location.</string>
++    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Hearth app will never use this permission to detect your location.</string>
+     <string name="bluetooth_permission_continue">Continue</string>
+     <string name="bluetooth_permission_granted">Bluetooth permission was granted</string>
+     <string name="battery_optimizations_message">Please disable battery optimisations for media playback while the screen is off.</string>
+@@ -45,7 +45,7 @@
+     <string name="media_service_car_section_songs">Songs</string>
+     <string name="media_service_car_section_genres">Genres</string>
+     <string name="media_service_car_item_no_title">No title</string>
+-    <string name="music_notification_channel">Jellyfin Music Player</string>
++    <string name="music_notification_channel">Hearth Music Player</string>
+     <string name="music_notification_channel_description">Used for music playback controls</string>
+     <string name="notification_action_previous">Previous</string>
+     <string name="notification_action_rewind">Rewind</string>
+@@ -73,7 +73,7 @@
+     <string name="external_player_not_supported_yet">Playback tracking not supported in selected external player yet. Contact developers to try to add support for it.</string>
+     <string name="external_player_invalid_player">No valid external player selected. Playback tracking disabled.</string>
+     <string name="external_player_unknown_error">Unknown error in external player. Playback tracking disabled.</string>
+-    <string name="activity_name_settings">Jellyfin Settings</string>
++    <string name="activity_name_settings">Hearth Settings</string>
+     <string name="pref_category_music_player">Music player</string>
+     <string name="pref_music_notification_always_dismissible_title">Dismissible player notification</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">The notification can only be dismissed when playback is paused</string>
+@@ -129,7 +129,7 @@
+     <string name="special_episode">Specijal</string>
+     <string name="media_service_unknown_page">Unknown page</string>
+     <string name="media_service_no_items">No items found</string>
+-    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your Jellyfin server.</string>
++    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your Hearth server.</string>
+     <string name="media_service_invalid_id">Invalid item ID</string>
+     <string name="media_service_car_section_favorites">Favourites</string>
+     <string name="media_service_car_section_audiobooks">Audiobooks</string>
+diff --git a/app/src/main/res/values-eo/strings.xml b/app/src/main/res/values-eo/strings.xml
+index 53abd1f4..2d4b0106 100644
+--- a/app/src/main/res/values-eo/strings.xml
++++ b/app/src/main/res/values-eo/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="activity_name_settings">Parametroj de Jellyfin</string>
++    <string name="activity_name_settings">Parametroj de Hearth</string>
+     <string name="playback_info_stream_unknown_title">Nekonata titolo</string>
+     <string name="media_service_car_item_no_title">Sen titolo</string>
+     <string name="mobile_data">Poŝfonaj Datenoj</string>
+@@ -74,7 +74,7 @@
+     <string name="external_player_invalid_play_method">Nevalida ludmetodo.</string>
+     <string name="playback_info_and_x_more">…kaj %d pli</string>
+     <string name="playback_info_play_method">Ludmetodo: %s</string>
+-    <string name="music_notification_channel">Jellyfin Muzikludilo</string>
++    <string name="music_notification_channel">Hearth Muzikludilo</string>
+     <string name="media_service_generic_error">Eraro okazis</string>
+     <string name="network_title">Permesitaj Rettipoj</string>
+     <string name="dialog_web_view_not_supported">WebView ne subtenata</string>
+diff --git a/app/src/main/res/values-es-rAR/strings.xml b/app/src/main/res/values-es-rAR/strings.xml
+index 2e16cb25..4d46324f 100644
+--- a/app/src/main/res/values-es-rAR/strings.xml
++++ b/app/src/main/res/values-es-rAR/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Reproductor de video</string>
+     <string name="pref_music_notification_always_dismissible_title">Notificación del reproductor de música descartable</string>
+     <string name="pref_category_music_player">Reproductor de Música</string>
+-    <string name="activity_name_settings">Configuración de Jellyfin</string>
++    <string name="activity_name_settings">Configuración de Hearth</string>
+     <string name="menu_item_none">Ninguno</string>
+     <string name="playback_info_audio_streams">Transmisiones de audio</string>
+     <string name="playback_info_video_streams">Transmisiones de vídeo</string>
+@@ -107,7 +107,7 @@
+     <string name="bluetooth_permission_granted">Permiso Bluetooth Otorgado</string>
+     <string name="menu_item_hardware_decoding">Decodificación por Hardware</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">Evitae la transcodificación y mostrar los subtítulos sólo con un estilo básico. El estilo avanzado de los subtítulos no estará disponible si se activa.</string>
+-    <string name="bluetooth_permission_message">Para detectar cuando tus auriculares o parlantes inalámbricos están desconectados la aplicación necesita acceso a Bluetooth. En Android este permiso se conoce como Acceso a Dispositivos Cercanos y alerta acerca de que los dispositivos Bluetooth pueden detectar tu ubicación actual. Sin embargo, la aplicación Jellyfin nunca va a usar estos permisos para conocer tu ubicación.</string>
++    <string name="bluetooth_permission_message">Para detectar cuando tus auriculares o parlantes inalámbricos están desconectados la aplicación necesita acceso a Bluetooth. En Android este permiso se conoce como Acceso a Dispositivos Cercanos y alerta acerca de que los dispositivos Bluetooth pueden detectar tu ubicación actual. Sin embargo, la aplicación Hearth nunca va a usar estos permisos para conocer tu ubicación.</string>
+     <string name="mobile_data_summary">El contenido será descargado por WiFi y datos moviles.</string>
+     <string name="mobile_data_and_roaming_summary">El contenido será descargado por WiFi, datos moviles y roaming.</string>
+     <string name="wifi_only_summary">El contenido va a ser descargado solo por WiFi.</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Especial</string>
+     <string name="media_service_unknown_page">Página desconocida</string>
+     <string name="media_service_no_items">No se encontraron artículos</string>
+-    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para iniciar sesión en tu servidor Jellyfin.</string>
++    <string name="media_service_auth_expired">Por favor, abre la aplicación en tu teléfono para iniciar sesión en tu servidor Hearth.</string>
+     <string name="media_service_invalid_id">ID de artículo no válido</string>
+     <string name="media_service_car_section_favorites">Favoritos</string>
+     <string name="media_service_car_section_audiobooks">Audiolibros</string>
+diff --git a/app/src/main/res/values-es-rMX/strings.xml b/app/src/main/res/values-es-rMX/strings.xml
+index 79d66ea2..b9211282 100644
+--- a/app/src/main/res/values-es-rMX/strings.xml
++++ b/app/src/main/res/values-es-rMX/strings.xml
+@@ -22,7 +22,7 @@
+     <string name="pref_category_video_player">Reproductor de video</string>
+     <string name="pref_music_notification_always_dismissible_title">Permitir descartar la notificación del reproductor de música</string>
+     <string name="pref_category_music_player">Reproductor de música</string>
+-    <string name="activity_name_settings">Configuraciones de Jellyfin</string>
++    <string name="activity_name_settings">Configuraciones de Hearth</string>
+     <string name="external_player_unknown_error">Error desconocido en el reproductor externo. Se deshabilitará el seguimiento de la reproducción.</string>
+     <string name="external_player_invalid_player">No se ha seleccionado un reproductor externo válido. Se deshabilitará el seguimiento de la reproducción.</string>
+     <string name="external_player_not_supported_yet">El seguimiento de la reproducción aún no está soportada en el reproductor externo. Favor de contactar a los desarrolladores para que intenten darle soporte.</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">Reproductor MPV</string>
+     <string name="external_player_app">Reproductor de video externo</string>
+     <string name="music_notification_channel_description">Utilizado para controlar la reproducción de música</string>
+-    <string name="music_notification_channel">Reproductor de música de Jellyfin</string>
++    <string name="music_notification_channel">Reproductor de música de Hearth</string>
+     <string name="media_service_car_item_no_title">Sin título</string>
+     <string name="media_service_car_section_genres">Géneros</string>
+     <string name="media_service_car_section_songs">Canciones</string>
+@@ -127,7 +127,7 @@
+     <string name="store_videos_in_internal_storage">Guardar videos en el almacenamiento interno</string>
+     <string name="media_service_no_items">Elementos no encontrados</string>
+     <string name="media_service_unknown_page">Página desconocida</string>
+-    <string name="media_service_auth_expired">Porfavor abra la aplicación en su celular para iniciar sesión en su servidor Jellyfin.</string>
++    <string name="media_service_auth_expired">Porfavor abra la aplicación en su celular para iniciar sesión en su servidor Hearth.</string>
+     <string name="media_service_invalid_id">ID de artículo inválido</string>
+     <string name="media_service_car_section_favorites">Favoritos</string>
+     <string name="media_service_car_section_audiobooks">Audiolibros</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index 7517f0d2..a6f7aec8 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -6,7 +6,7 @@
+     <string name="wifi_only">Solo WiFi</string>
+     <string name="network_message">¿Deseas permitir la descarga a través de datos móviles o itinerancia? Tu operador puede realizar cargos adicionales. Puedes cambiar esta opción después en la configuración.</string>
+     <string name="network_title">Tipo de redes permitidas</string>
+-    <string name="battery_optimizations_message">Desactiva el ahorro de energía para Jellyfin en los ajustes del sistema a fin de poder reproducir contenido mientras la pantalla está apagada.</string>
++    <string name="battery_optimizations_message">Desactiva el ahorro de energía para Hearth en los ajustes del sistema a fin de poder reproducir contenido mientras la pantalla está apagada.</string>
+     <string name="connect_button_text">Conectar</string>
+     <string name="connect_to_server_title">Conectarse al servidor</string>
+     <string name="playback_info_transcoding">Conversión: %b</string>
+@@ -17,7 +17,7 @@
+     <string name="pref_category_video_player">Reproductor de vídeo</string>
+     <string name="pref_category_music_player">Reproductor de música</string>
+     <string name="pref_music_notification_always_dismissible_title">Notificación del reproductor descartable</string>
+-    <string name="activity_name_settings">Ajustes de Jellyfin</string>
++    <string name="activity_name_settings">Ajustes de Hearth</string>
+     <string name="playback_info_and_x_more">... y %d más</string>
+     <string name="playback_info_audio_streams">Streaming de audio</string>
+     <string name="playback_info_video_streams">Streaming de vídeo</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">Reproductor MPV</string>
+     <string name="external_player_app">Reproductor de video externo</string>
+     <string name="music_notification_channel_description">Utilizado para el control de la reproducción de música</string>
+-    <string name="music_notification_channel">Reproductor de Música Jellyfin</string>
++    <string name="music_notification_channel">Reproductor de Música Hearth</string>
+     <string name="media_service_car_item_no_title">Sin título</string>
+     <string name="media_service_car_section_genres">Géneros</string>
+     <string name="media_service_car_section_songs">Canciones</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Iniciar vídeos en orientación horizontal</string>
+     <string name="button_use_different_server">Utiliza un servidor diferente</string>
+     <string name="bluetooth_permission_title">¿Permitir conexión Bluetooth\?</string>
+-    <string name="bluetooth_permission_message">La aplicación necesita acceso Bluetooth para detectar cuándo los auriculares o altavoces inalámbricos están desconectados. En Android, este permiso se describe como acceso a dispositivos cercanos, y advierte que los dispositivos Bluetooth podrían ser usados para inferir la localización actual. Sin embargo, la aplicación Jellyfin nunca usará este permiso para detectar su ubicación.</string>
++    <string name="bluetooth_permission_message">La aplicación necesita acceso Bluetooth para detectar cuándo los auriculares o altavoces inalámbricos están desconectados. En Android, este permiso se describe como acceso a dispositivos cercanos, y advierte que los dispositivos Bluetooth podrían ser usados para inferir la localización actual. Sin embargo, la aplicación Hearth nunca usará este permiso para detectar su ubicación.</string>
+     <string name="bluetooth_permission_continue">Continuar</string>
+     <string name="bluetooth_permission_granted">Se concedió el permiso Bluetooth</string>
+     <string name="mobile_data_and_roaming_summary">Los medios se descargarán a través de redes WiFi, móviles y de roaming.</string>
+@@ -132,7 +132,7 @@
+     <string name="special_episode">Especial</string>
+     <string name="media_service_unknown_page">Página desconocida</string>
+     <string name="media_service_no_items">Elementos no encontrados</string>
+-    <string name="media_service_auth_expired">Por favor abre la app en tu teléfono para iniciar sesión en tu servidor de Jellyfin.</string>
++    <string name="media_service_auth_expired">Por favor abre la app en tu teléfono para iniciar sesión en tu servidor de Hearth.</string>
+     <string name="media_service_invalid_id">ID de elemento no válido</string>
+     <string name="media_service_car_section_favorites">Favoritos</string>
+     <string name="media_service_car_section_audiobooks">Audiolibros</string>
+diff --git a/app/src/main/res/values-et/strings.xml b/app/src/main/res/values-et/strings.xml
+index 1489ec63..389a934d 100644
+--- a/app/src/main/res/values-et/strings.xml
++++ b/app/src/main/res/values-et/strings.xml
+@@ -28,7 +28,7 @@
+     <string name="menu_item_none">Puudub</string>
+     <string name="menu_item_auto">Automaatne</string>
+     <string name="pref_category_music_player">Muusikapleier</string>
+-    <string name="activity_name_settings">Jellyfini sätted</string>
++    <string name="activity_name_settings">Hearthi sätted</string>
+     <string name="pref_category_video_player">Videopleier</string>
+     <string name="pref_video_player_type_title">Videopleieri tüüp</string>
+     <string name="video_player_web">Veebi pleier</string>
+@@ -72,7 +72,7 @@
+         <item quantity="other">Prooviti sisestada %d kandidaati, kuid edutult.</item>
+     </plurals>
+     <string name="bluetooth_permission_title">Kas lubada Bluetoothile juurdepääs\?</string>
+-    <string name="bluetooth_permission_message">Juhtmeta kõrvaklappide või kõlarite lahtiühendamise tuvastamiseks vajab rakendus Bluetoothi juurdepääsu. Androidis kirjeldatakse seda luba kui juurdepääsu lähedalasuvatele seadmetele ja hoiatab, et Bluetooth-seadmeid saab kasutada praeguse asukoha tuletamiseks. Rakendus Jellyfin ei kasuta seda luba aga kunagi teie asukoha tuvastamiseks.</string>
++    <string name="bluetooth_permission_message">Juhtmeta kõrvaklappide või kõlarite lahtiühendamise tuvastamiseks vajab rakendus Bluetoothi juurdepääsu. Androidis kirjeldatakse seda luba kui juurdepääsu lähedalasuvatele seadmetele ja hoiatab, et Bluetooth-seadmeid saab kasutada praeguse asukoha tuletamiseks. Rakendus Hearth ei kasuta seda luba aga kunagi teie asukoha tuvastamiseks.</string>
+     <string name="bluetooth_permission_continue">Jätka</string>
+     <string name="battery_optimizations_message">Keela aku optimeerimine, et esitada meediat väljalülitatud ekraaniga.</string>
+     <string name="network_message">Kas lubada allalaadimine mobiilse andmeside või rändlusvõrkude kaudu? Rakenduda võivad teenusepakkuja tasud. Sätet on võimalik hiljem seadistuste alt muuta.</string>
+@@ -87,7 +87,7 @@
+     <string name="media_service_generic_error">Ilmnes viga</string>
+     <string name="media_service_item_not_found">Meediaüksust ei leitud</string>
+     <string name="media_service_car_item_no_title">Pealkiri puudub</string>
+-    <string name="music_notification_channel">Jellyfini muusikapleier</string>
++    <string name="music_notification_channel">Hearthi muusikapleier</string>
+     <string name="music_notification_channel_description">Kasutatakse muusika taasesituse juhtnuppude jaoks</string>
+     <string name="player_error_invalid_play_options">Taasesituse teavet ei saa lahendada</string>
+     <string name="player_error_network_failure">Meediateavet ei saa serverist laadida</string>
+diff --git a/app/src/main/res/values-eu/strings.xml b/app/src/main/res/values-eu/strings.xml
+index 2142703c..08b6834e 100644
+--- a/app/src/main/res/values-eu/strings.xml
++++ b/app/src/main/res/values-eu/strings.xml
+@@ -29,7 +29,7 @@
+     <string name="pref_music_notification_always_dismissible_summary_off">Jakinarazpena erreprodukzioa geldituta dagoen bitartean bakarrik ezaba daiteke</string>
+     <string name="pref_music_notification_always_dismissible_title">Erreproduzigailu baztergarriaren jakinarazpena</string>
+     <string name="pref_category_music_player">Musika-erreproduzitzailea</string>
+-    <string name="activity_name_settings">Jellyfinen ezarpenak</string>
++    <string name="activity_name_settings">Hearthen ezarpenak</string>
+     <string name="external_player_unknown_error">Errore ezezaguna kanpo-erreproduzitzailea. Erreprodukzioaren jarraipena desaktibatuta dago.</string>
+     <string name="external_player_invalid_player">Ez da kanpoko erreproduzigailu baliozkorik hautatu. Erreprodukzioaren jarraipena desaktibatu da.</string>
+     <string name="external_player_not_supported_yet">Hautatutako kanpo-erreproduzitzaileak ez du erreprodukzioaren jarraipena jasaten. Jar zaitez harremanetan garatzaileekin.</string>
+@@ -52,7 +52,7 @@
+     <string name="notification_action_rewind">Atzera egin</string>
+     <string name="notification_action_previous">Aurrekoa</string>
+     <string name="music_notification_channel_description">Musikaren erreprodukzioa kontrolatzeko erabiltzen da</string>
+-    <string name="music_notification_channel">Jellyfin musika-erreproduzitzailea</string>
++    <string name="music_notification_channel">Hearth musika-erreproduzitzailea</string>
+     <string name="media_service_car_item_no_title">Titulurik gabe</string>
+     <string name="media_service_car_section_genres">Generoak</string>
+     <string name="media_service_car_section_songs">Abestiak</string>
+@@ -68,7 +68,7 @@
+     <string name="wifi_only">WiFi bakarrik</string>
+     <string name="network_message">Datu mugikorren edo ibiltaritzaren bidez deskargatzeko aukera eman nahi duzu? Zure operadoreak kargu gehigarriak egin ditzake. Aukera hau geroago alda dezakezu ezarpenetatik.</string>
+     <string name="network_title">Baimendutako sare-motak</string>
+-    <string name="battery_optimizations_message">Desaktibatu Jellyfinentzat aurreztutako energia sistemaren ezarpenetan, pantaila itzalita dagoen bitartean edukia erreproduzitu ahal izateko.</string>
++    <string name="battery_optimizations_message">Desaktibatu Hearthentzat aurreztutako energia sistemaren ezarpenetan, pantaila itzalita dagoen bitartean edukia erreproduzitu ahal izateko.</string>
+     <string name="available_servers_title">Zerbitzari erabilgarriak</string>
+     <string name="choose_server_button_text">Hautatu zerbitzaria</string>
+     <string name="connect_button_text">Konektatu</string>
+@@ -107,7 +107,7 @@
+     <string name="failed_network_method_check">Mesedez, egiaztatu baimendutako deskargatzeko metodoak</string>
+     <string name="no">Ez</string>
+     <string name="downloading_desc">%1$d titulu deskargatzen</string>
+-    <string name="bluetooth_permission_message">Haririk gabeko entzungailuak edo bozgorailuak deskonektatuta daudenean detektatzeko, aplikazioak Bluetooth sarbidea behar du. Android-en, baimen hau inguruko gailuetarako sarbidea bezala deskribatzen da, eta Bluetooth gailuak uneko kokapena ondorioztatzeko erabil daitezkeela ohartarazten du. Hala ere, Jellyfin aplikazioak ez du inoiz baimen hau erabiliko zure kokapena detektatzeko.</string>
++    <string name="bluetooth_permission_message">Haririk gabeko entzungailuak edo bozgorailuak deskonektatuta daudenean detektatzeko, aplikazioak Bluetooth sarbidea behar du. Android-en, baimen hau inguruko gailuetarako sarbidea bezala deskribatzen da, eta Bluetooth gailuak uneko kokapena ondorioztatzeko erabil daitezkeela ohartarazten du. Hala ere, Hearth aplikazioak ez du inoiz baimen hau erabiliko zure kokapena detektatzeko.</string>
+     <string name="bluetooth_permission_granted">Bluetooth baimena eman da</string>
+     <string name="external_player_mpvkt_description">mpv-android-en oinarritutako multimedia erreproduzitzailea, jatorrizkoa baino erabiltzaile-interfaze hobea eskaintzeko helburuarekin.</string>
+     <string name="mobile_data_and_roaming_summary">Multimedia WiFi, mugikorreko eta roaming sareen bidez deskargatuko da.</string>
+@@ -139,7 +139,7 @@
+     <string name="network_buffer_extra_large_description">Buffer maximoa, konexio motel edo sateliteetarako pentsatua</string>
+     <string name="media_service_unknown_page">Orri ezezaguna</string>
+     <string name="media_service_no_items">Ez da elementurik aurkitu</string>
+-    <string name="media_service_auth_expired">Ireki aplikazioa zure telefonoan Jellyfin zerbitzarian saioa hasteko.</string>
++    <string name="media_service_auth_expired">Ireki aplikazioa zure telefonoan Hearth zerbitzarian saioa hasteko.</string>
+     <string name="media_service_invalid_id">Elementu ID baliogabea</string>
+     <string name="media_service_car_section_favorites">Gogokoak</string>
+     <string name="media_service_car_section_audiobooks">Audio-liburuak</string>
+diff --git a/app/src/main/res/values-fa/strings.xml b/app/src/main/res/values-fa/strings.xml
+index d90d60f3..789f9744 100644
+--- a/app/src/main/res/values-fa/strings.xml
++++ b/app/src/main/res/values-fa/strings.xml
+@@ -27,7 +27,7 @@
+     <string name="pref_music_notification_always_dismissible_summary_off">فقط درصورت مکث پخش می توان اعلان را رد کرد</string>
+     <string name="pref_music_notification_always_dismissible_title">اعلان پخش پذیرفته نشدنی</string>
+     <string name="pref_category_music_player">پخش کننده موسیقی</string>
+-    <string name="activity_name_settings">تنظیمات Jellyfin</string>
++    <string name="activity_name_settings">تنظیمات Hearth</string>
+     <string name="external_player_unknown_error">خطای ناشناخته در پخش کننده خارجی. ردیابی پخش غیرفعال است.</string>
+     <string name="external_player_invalid_player">پخش کننده خارجی معتبری انتخاب نشده است. ردیابی پخش غیرفعال است.</string>
+     <string name="external_player_not_supported_yet">ردیابی پخش هنوز در پخش کننده خارجی انتخاب شده پشتیبانی نمی شود. با توسعه دهندگان تماس بگیرید تا سعی کنید پشتیبانی از آن را اضافه کنید.</string>
+@@ -49,7 +49,7 @@
+     <string name="notification_action_rewind">باز پیچی</string>
+     <string name="notification_action_previous">قبلی</string>
+     <string name="music_notification_channel_description">برای کنترل های پخش موسیقی استفاده می شود</string>
+-    <string name="music_notification_channel">پخش کننده موسیقی Jellyfin</string>
++    <string name="music_notification_channel">پخش کننده موسیقی Hearth</string>
+     <string name="media_service_car_item_no_title">بدون عنوان</string>
+     <string name="media_service_car_section_genres">ژانرها</string>
+     <string name="media_service_car_section_songs">آهنگ ها</string>
+@@ -102,7 +102,7 @@
+     <string name="menu_item_software_decoding">رمزگشایی نرم افزاری</string>
+     <string name="button_use_different_server">اتصال به سرور دیگر</string>
+     <string name="bluetooth_permission_title">آیا دسترسی به بلوتوث می‌دهید؟</string>
+-    <string name="bluetooth_permission_message">برای تشخیص قطع شدن هدفون یا اسپیکر بی‌سیم شما، برنامه نیاز به دسترسی به بلوتوث دارد. در اندروید، این دسترسی به نام دسترسی به دستگاه‌های مجاور توصیف شده، و هشدار می‌دهد که دستگاه‌های بلوتوث برای تشخیص موقعیت فعلی می‌توانند استفاده شوند. با این حال برنامه Jellyfin هیح‌گاه از این دسترسی برای تشخیص موقعیت شما استفاده نمی‌کند.</string>
++    <string name="bluetooth_permission_message">برای تشخیص قطع شدن هدفون یا اسپیکر بی‌سیم شما، برنامه نیاز به دسترسی به بلوتوث دارد. در اندروید، این دسترسی به نام دسترسی به دستگاه‌های مجاور توصیف شده، و هشدار می‌دهد که دستگاه‌های بلوتوث برای تشخیص موقعیت فعلی می‌توانند استفاده شوند. با این حال برنامه Hearth هیح‌گاه از این دسترسی برای تشخیص موقعیت شما استفاده نمی‌کند.</string>
+     <string name="wifi_only_summary">رسانه‌ها فقط با WiFi بارگیری می‌شوند.</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">شروع نمایش‎‌های افقی در حالت افقی</string>
+     <string name="mobile_data_summary">رسانه‌ها با WiFi و داده تلفن بارگیری می‌شوند.</string>
+diff --git a/app/src/main/res/values-fi/strings.xml b/app/src/main/res/values-fi/strings.xml
+index c55a57da..c9e88095 100644
+--- a/app/src/main/res/values-fi/strings.xml
++++ b/app/src/main/res/values-fi/strings.xml
+@@ -9,7 +9,7 @@
+     <string name="mobile_data">Mobiilidata</string>
+     <string name="pref_music_notification_always_dismissible_title">Hylättävä soittimen ilmoitus</string>
+     <string name="pref_category_music_player">Musiikkisoitin</string>
+-    <string name="activity_name_settings">Jellyfinin asetukset</string>
++    <string name="activity_name_settings">Hearthin asetukset</string>
+     <string name="host_input_hint">Isäntä</string>
+     <string name="connect_button_text">Yhdistä</string>
+     <string name="connect_to_server_title">Yhdistä palvelimeen</string>
+@@ -57,7 +57,7 @@
+     <string name="pref_exoplayer_allow_brightness_volume_gesture">Kirkkauden ja äänenvoimakkuuden säätö eleillä</string>
+     <string name="media_service_car_item_no_title">Nimetön</string>
+     <string name="music_notification_channel_description">Käytetään musiikin toiston ohjaukseen</string>
+-    <string name="music_notification_channel">Jellyfin-musiikkisoitin</string>
++    <string name="music_notification_channel">Hearth-musiikkisoitin</string>
+     <string name="media_service_car_section_genres">Tyylilajit</string>
+     <string name="media_service_car_section_songs">Kappaleet</string>
+     <string name="media_service_car_section_artists">Esittäjät</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_subtitle_style_summary">Voit muuttaa tekstityksen tyyliä Androidin asetuksista</string>
+     <string name="button_use_different_server">Käytä eri palvelinta</string>
+     <string name="bluetooth_permission_granted">Bluetooth-käyttöoikeus myönnetty</string>
+-    <string name="bluetooth_permission_message">Sovellus tarvitsee Bluetooth-käyttöoikeuden havaitakseen langattomien kuulokkeiden tai kaiuttimien irtikytkennän. Androidissa tätä käyttöoikeutta kuvataan pääsyksi lähellä oleviin laitteisiin ja se varoittaa, että Bluetooth-laitteita voidaan käyttää nykyisen sijainnin päättelemiseen. Jellyfin-sovellus ei kuitenkaan koskaan käytä sitä sijaintisi tunnistukseen.</string>
++    <string name="bluetooth_permission_message">Sovellus tarvitsee Bluetooth-käyttöoikeuden havaitakseen langattomien kuulokkeiden tai kaiuttimien irtikytkennän. Androidissa tätä käyttöoikeutta kuvataan pääsyksi lähellä oleviin laitteisiin ja se varoittaa, että Bluetooth-laitteita voidaan käyttää nykyisen sijainnin päättelemiseen. Hearth-sovellus ei kuitenkaan koskaan käytä sitä sijaintisi tunnistukseen.</string>
+     <string name="bluetooth_permission_continue">Jatka</string>
+     <string name="bluetooth_permission_title">Myönnetääkö Bluetooth-käyttöoikeus\?</string>
+     <string name="wifi_only_summary">Ladataan vain käytettäessä Wi-Fi verkkoa.</string>
+diff --git a/app/src/main/res/values-fo/strings.xml b/app/src/main/res/values-fo/strings.xml
+index 8d01e861..c474fc4f 100644
+--- a/app/src/main/res/values-fo/strings.xml
++++ b/app/src/main/res/values-fo/strings.xml
+@@ -10,7 +10,7 @@
+     <string name="available_servers_title">Tøkir ambætarar</string>
+     <string name="button_use_different_server">Vel ein annan ambætara</string>
+     <string name="bluetooth_permission_title">Játta Bluetooth rættindi?</string>
+-    <string name="bluetooth_permission_message">Appin tørvar Bluetooth rættindi, til tess at varnast nær høvuðlurt ella hátalarir verða sambundnir slitnir frá. Á Android eru hesi rættindi lýst sum atgongd til eindir í nánd, og ávara verður at Bluetooth eindir kunnu brúkast til at sipa til núverandi staðseting. Jellyfin appin fer tó ongantíð at brúka hesi rættindi at varnast tína staðseting.</string>
++    <string name="bluetooth_permission_message">Appin tørvar Bluetooth rættindi, til tess at varnast nær høvuðlurt ella hátalarir verða sambundnir slitnir frá. Á Android eru hesi rættindi lýst sum atgongd til eindir í nánd, og ávara verður at Bluetooth eindir kunnu brúkast til at sipa til núverandi staðseting. Hearth appin fer tó ongantíð at brúka hesi rættindi at varnast tína staðseting.</string>
+     <string name="bluetooth_permission_continue">Hald áfram</string>
+     <string name="bluetooth_permission_granted">Bluetooth rættindi vóru játtaði</string>
+     <string name="wifi_only">Einans WiFi</string>
+@@ -18,7 +18,7 @@
+     <string name="download_no_storage_permission">Uttan goymslurættindi er ikki møguligt at niðurtaka fílar</string>
+     <string name="media_service_generic_error">Ein villa kom fyri</string>
+     <string name="media_service_unknown_page">Ókend síða</string>
+-    <string name="media_service_auth_expired">Vinaliga lat appina upp á tíni telefon til tess at rita inn á tín Jellyfin ambætara.</string>
++    <string name="media_service_auth_expired">Vinaliga lat appina upp á tíni telefon til tess at rita inn á tín Hearth ambætara.</string>
+     <string name="media_service_car_section_favorites">Yndis</string>
+     <string name="media_service_car_section_albums">Plátuútgávur</string>
+     <string name="media_service_car_section_audiobooks">Ljóðbøkur</string>
+@@ -26,7 +26,7 @@
+     <string name="media_service_car_section_songs">Sangir</string>
+     <string name="media_service_car_section_genres">Greinar</string>
+     <string name="media_service_car_item_no_title">Einki heiti</string>
+-    <string name="music_notification_channel">Jellyfin tónleikaspælari</string>
++    <string name="music_notification_channel">Hearth tónleikaspælari</string>
+     <string name="notification_action_rewind">Spola aftur</string>
+     <string name="notification_action_play">Spæl</string>
+     <string name="notification_action_fast_forward">Spola fram</string>
+@@ -36,7 +36,7 @@
+     <string name="menu_item_hardware_decoding">Tólbúnaðaravkoting</string>
+     <string name="menu_item_software_decoding">Ritbúnaðaravkoting</string>
+     <string name="skip_media_segment">Leyp um</string>
+-    <string name="activity_name_settings">Jellyfin-stillingar</string>
++    <string name="activity_name_settings">Hearth-stillingar</string>
+     <string name="pref_category_music_player">Tónleikaspælari</string>
+     <string name="video_player_web">Vevspælari</string>
+     <string name="video_player_external">Ytri spælari</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 03594971..fa281af5 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -11,7 +11,7 @@
+     <string name="host_input_hint">Hôte</string>
+     <string name="connect_to_server_title">Se connecter au serveur</string>
+     <string name="pref_category_video_player">Lecteur vidéo</string>
+-    <string name="activity_name_settings">Paramètres Jellyfin</string>
++    <string name="activity_name_settings">Paramètres Hearth</string>
+     <string name="menu_item_none">Aucun</string>
+     <string name="pref_category_music_player">Lecteur de musique</string>
+     <string name="pref_music_notification_always_dismissible_title">Notification rejetable du lecteur</string>
+@@ -55,7 +55,7 @@
+     <string name="external_player_mpv_description">Un lecteur vidéo simple, léger et libre. Il supporte une grande variété de formats de fichiers multimédias.</string>
+     <string name="external_player_mpv">Lecteur MPV</string>
+     <string name="external_player_app">Application externe de lecture</string>
+-    <string name="music_notification_channel">Lecteur de musique Jellyfin</string>
++    <string name="music_notification_channel">Lecteur de musique Hearth</string>
+     <string name="media_service_car_item_no_title">Aucun titre</string>
+     <string name="media_service_car_section_genres">Genres</string>
+     <string name="media_service_car_section_songs">Chansons</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Démarrer les vidéos en mode paysage en orientation paysage</string>
+     <string name="pref_subtitle_style_summary">Vous pouvez changer les sous-titres dans les paramètres d\'Android</string>
+     <string name="button_use_different_server">Utiliser un serveur différent</string>
+-    <string name="bluetooth_permission_message">Pour détecter lorsque des écouteurs ou des haut-parleurs sans fil sont déconnectés, l\'application nécessite un accès Bluetooth. Sur Android, cette autorisation est décrite comme l\'accès aux appareils à proximité et avertit que les appareils Bluetooth peuvent être utilisés pour déduire l\'emplacement actuel. Cependant, l\'application Jellyfin n\'utilisera jamais cette autorisation pour détecter votre position.</string>
++    <string name="bluetooth_permission_message">Pour détecter lorsque des écouteurs ou des haut-parleurs sans fil sont déconnectés, l\'application nécessite un accès Bluetooth. Sur Android, cette autorisation est décrite comme l\'accès aux appareils à proximité et avertit que les appareils Bluetooth peuvent être utilisés pour déduire l\'emplacement actuel. Cependant, l\'application Hearth n\'utilisera jamais cette autorisation pour détecter votre position.</string>
+     <string name="bluetooth_permission_title">Autoriser l\'accès Bluetooth \?</string>
+     <string name="bluetooth_permission_continue">Continuer</string>
+     <string name="bluetooth_permission_granted">La permission Bluetooth a été attribuée</string>
+@@ -131,7 +131,7 @@
+     <string name="store_videos_in_internal_storage">Enregistrer les vidéos dans le stockage interne</string>
+     <string name="skip_media_segment">Passer</string>
+     <string name="special_episode">Spécial</string>
+-    <string name="media_service_auth_expired">Veuillez ouvrir l\'application sur votre téléphone afin de vous connecter à votre serveur Jellyfin.</string>
++    <string name="media_service_auth_expired">Veuillez ouvrir l\'application sur votre téléphone afin de vous connecter à votre serveur Hearth.</string>
+     <string name="media_service_invalid_id">ID d\'item invalide</string>
+     <string name="media_service_car_section_favorites">Favoris</string>
+     <string name="pref_exoplayer_network_buffer">Taille du tampon de lecture</string>
+diff --git a/app/src/main/res/values-hr/strings.xml b/app/src/main/res/values-hr/strings.xml
+index 8b280846..4ba83a8b 100644
+--- a/app/src/main/res/values-hr/strings.xml
++++ b/app/src/main/res/values-hr/strings.xml
+@@ -10,7 +10,7 @@
+     <string name="pref_category_video_player">Video reproduktor</string>
+     <string name="pref_music_notification_always_dismissible_title">Obavijesti aplikacije koje se mogu odbaciti</string>
+     <string name="pref_category_music_player">Izvođač Glazbe</string>
+-    <string name="activity_name_settings">Jellyfin Postavke</string>
++    <string name="activity_name_settings">Hearth Postavke</string>
+     <string name="external_player_unknown_error">Nepoznata greška u vanjskom programu za reprodukciju. Praćenje reprodukcije onemogućeno.</string>
+     <string name="external_player_invalid_player">Nije odabran važeći vanjski program za reprodukciju. Praćenje reprodukcije onemogućeno.</string>
+     <string name="external_player_not_supported_yet">Praćenje reprodukcije još nije podržano u odabranom vanjskom programu za reprodukciju. Obratite se programerima da pokušaju dodati podršku za to.</string>
+@@ -57,7 +57,7 @@
+     <string name="external_player_system_default">Zadano sustavom</string>
+     <string name="external_player_mx_player_pro_description">Plaćena verzija MX Player-a koja pruža neprekinuti video doživljaj.</string>
+     <string name="external_player_mx_player_free_description">Snažan video player sa naprednim hardverskim ubrzanjem i podrškom za titlove.</string>
+-    <string name="music_notification_channel">Jellyfin Izvođač Glazbe</string>
++    <string name="music_notification_channel">Hearth Izvođač Glazbe</string>
+     <string name="media_service_car_item_no_title">Bez naslova</string>
+     <string name="media_service_car_section_genres">Žanrovi</string>
+     <string name="media_service_car_section_songs">Pjesme</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_exoplayer_direct_play_ass_summary">Nemoj dopusiti transkodiranje i prikaži titlove samo s jednostavnim stiliziranjem. Napredno stiliziranje titlova neće biti dostupno ukoliko je ova opcija uključena.</string>
+     <string name="pref_subtitle_style_summary">Možete promijeniti stil titlova u Androidovim postavkama</string>
+     <string name="bluetooth_permission_title">Dozvoli pristup Bluetoothu\?</string>
+-    <string name="bluetooth_permission_message">Da bi detektirali kada su bežične slušalice ili zvučnici odspojeni, aplikacija zahtjeva pristup Bluetoothu. U Androidu, ova dozvola je opisana kao pristup bliskim uređajima, i upozorava da Bluetooth uređaji mogu biti korišteni da bi zaključili trenutnu lokaciju. Međutim, Jellyfin aplikacija nikad neće koristiti ovu dozvolu za otkriti vašu lokaciju.</string>
++    <string name="bluetooth_permission_message">Da bi detektirali kada su bežične slušalice ili zvučnici odspojeni, aplikacija zahtjeva pristup Bluetoothu. U Androidu, ova dozvola je opisana kao pristup bliskim uređajima, i upozorava da Bluetooth uređaji mogu biti korišteni da bi zaključili trenutnu lokaciju. Međutim, Hearth aplikacija nikad neće koristiti ovu dozvolu za otkriti vašu lokaciju.</string>
+     <string name="bluetooth_permission_granted">Bluetooth dozvola je odobrena</string>
+     <string name="bluetooth_permission_continue">Nastavi</string>
+     <string name="wifi_only_summary">Dozvoli preuzimanje medija samo preko WiFi mreže.</string>
+@@ -131,5 +131,5 @@
+     <string name="downloaded">Preuzeto %1$s</string>
+     <string name="media_service_unknown_page">Nepoznata stranica</string>
+     <string name="media_service_no_items">Nema pronađenih stavki</string>
+-    <string name="media_service_auth_expired">Otvorite aplikaciju na svom telefonu za prijavu na svoj Jellyfin poslužitelj.</string>
++    <string name="media_service_auth_expired">Otvorite aplikaciju na svom telefonu za prijavu na svoj Hearth poslužitelj.</string>
+ </resources>
+diff --git a/app/src/main/res/values-hu/strings.xml b/app/src/main/res/values-hu/strings.xml
+index b164af12..fa508c74 100644
+--- a/app/src/main/res/values-hu/strings.xml
++++ b/app/src/main/res/values-hu/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Videólejátszó</string>
+     <string name="pref_music_notification_always_dismissible_title">Elvethető zenelejátszó értesítés(ek)</string>
+     <string name="pref_category_music_player">Zenelejátszó</string>
+-    <string name="activity_name_settings">Jellyfin Beállítások</string>
++    <string name="activity_name_settings">Hearth Beállítások</string>
+     <string name="menu_item_none">Nincs</string>
+     <string name="playback_info_and_x_more">...és %d további</string>
+     <string name="playback_info_audio_streams">Audio sávok</string>
+@@ -56,7 +56,7 @@
+     <string name="video_player_web_description">Az alapértelmezett HTML-videolejátszó a webes felhasználói felületről</string>
+     <string name="video_player_web">Webes lejátszó</string>
+     <string name="music_notification_channel_description">A zenelejátszás vezérlésére szolgál</string>
+-    <string name="music_notification_channel">Jellyfin Zenelejátszó</string>
++    <string name="music_notification_channel">Hearth Zenelejátszó</string>
+     <string name="media_service_car_item_no_title">Nincs cím</string>
+     <string name="media_service_car_section_genres">Műfajok</string>
+     <string name="media_service_car_section_songs">Dalok</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_title">Engedélyezi a Bluetooth hozzáférést\?</string>
+     <string name="bluetooth_permission_continue">Folytatás</string>
+     <string name="bluetooth_permission_granted">Bluetooth hozzáférés engedélyezve</string>
+-    <string name="bluetooth_permission_message">A vezeték nélküli fejhallgató vagy hangszóró leválasztásának észleléséhez az alkalmazásnak Bluetooth-hozzáférésre van szüksége. Androidon ez az engedély a közeli eszközökhöz való hozzáférésként van leírva, és figyelmeztet arra, hogy a Bluetooth-eszközök felhasználhatók az aktuális hely megállapítására. A Jellyfin alkalmazás azonban soha nem használja ezt az engedélyt az Ön tartózkodási helyének észlelésére.</string>
++    <string name="bluetooth_permission_message">A vezeték nélküli fejhallgató vagy hangszóró leválasztásának észleléséhez az alkalmazásnak Bluetooth-hozzáférésre van szüksége. Androidon ez az engedély a közeli eszközökhöz való hozzáférésként van leírva, és figyelmeztet arra, hogy a Bluetooth-eszközök felhasználhatók az aktuális hely megállapítására. A Hearth alkalmazás azonban soha nem használja ezt az engedélyt az Ön tartózkodási helyének észlelésére.</string>
+     <string name="mobile_data_and_roaming_summary">A média WiFi és mobil hálózaton és roamingon keresztül is le lesz letöltve.</string>
+     <string name="wifi_only_summary">A média csak WiFi hálózaton keresztül lesz letöltve.</string>
+     <string name="mobile_data_summary">A média WiFi és mobil hálózaton keresztül is le lesz letöltve.</string>
+@@ -139,7 +139,7 @@
+     <string name="special_episode">Különkiadás</string>
+     <string name="media_service_unknown_page">Ismeretlen oldal</string>
+     <string name="media_service_no_items">Nincsenek találatok</string>
+-    <string name="media_service_auth_expired">Kérjük, nyissa meg az alkalmazást a telefonján, hogy bejelentkezzen a Jellyfin szerverére.</string>
++    <string name="media_service_auth_expired">Kérjük, nyissa meg az alkalmazást a telefonján, hogy bejelentkezzen a Hearth szerverére.</string>
+     <string name="media_service_invalid_id">Érvénytelen elemazonosító</string>
+     <string name="media_service_car_section_favorites">Kedvencek</string>
+     <string name="media_service_car_section_audiobooks">Hangoskönyvek</string>
+diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
+index 3835b90e..a0a216d9 100644
+--- a/app/src/main/res/values-in/strings.xml
++++ b/app/src/main/res/values-in/strings.xml
+@@ -2,7 +2,7 @@
+ <resources>
+     <string name="pref_music_notification_always_dismissible_title">Notifikasi pemutar yang bisa dihapus</string>
+     <string name="pref_category_music_player">Pemutar lagu</string>
+-    <string name="activity_name_settings">Pengaturan Jellyfin</string>
++    <string name="activity_name_settings">Pengaturan Hearth</string>
+     <string name="wifi_only">Hanya WiFi</string>
+     <string name="connect_button_text">Menghubungkan</string>
+     <string name="connect_to_server_title">Sambungkan ke Server</string>
+@@ -47,7 +47,7 @@
+     <string name="external_player_mpv">Pemutar MPV</string>
+     <string name="external_player_app">Aplikasi pemutaran eksternal</string>
+     <string name="music_notification_channel_description">Untuk pengaturan pemutaran musik</string>
+-    <string name="music_notification_channel">Pemutar Musik Jellyfin</string>
++    <string name="music_notification_channel">Pemutar Musik Hearth</string>
+     <string name="media_service_car_item_no_title">Tanpa judul</string>
+     <string name="media_service_car_section_genres">Genre</string>
+     <string name="media_service_car_section_songs">Lagu</string>
+@@ -104,7 +104,7 @@
+     <string name="bluetooth_permission_continue">Lanjutkan</string>
+     <string name="bluetooth_permission_granted">Perizinan Bluethooth sudah disetujui</string>
+     <string name="menu_item_software_decoding">Pengkodean Perangkat Lunak</string>
+-    <string name="bluetooth_permission_message">Untuk mendeteksi headphone wireless atau speaker saat tidak tersambung, aplikasi membutuhkan akses Bluetooth. Di android, perizinan ini di desckripsikan sebagai \"Akses ke perangkat sekitar\", dan memberitahu bahwa Bluetooth dapat di akses di lokasi sekarang. Akan tetapi, Jellyfin tidak akan menggunakan perizinan ini untuk mendeteksi lokasimu.</string>
++    <string name="bluetooth_permission_message">Untuk mendeteksi headphone wireless atau speaker saat tidak tersambung, aplikasi membutuhkan akses Bluetooth. Di android, perizinan ini di desckripsikan sebagai \"Akses ke perangkat sekitar\", dan memberitahu bahwa Bluetooth dapat di akses di lokasi sekarang. Akan tetapi, Hearth tidak akan menggunakan perizinan ini untuk mendeteksi lokasimu.</string>
+     <string name="wifi_only_summary">Media akan di unduk hanya menggunakan WiFi saja</string>
+     <string name="mobile_data_summary">Media akan di unduh melewati WiFi dan Jaringan Data Seluler</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">Mencegah transkode dan menampilkan subtitle dengan style standar. Style subtitle lanjutan tidak akan tersedia jika diaktifkan</string>
+@@ -134,6 +134,6 @@
+     <string name="media_service_invalid_id">ID item tidak valid</string>
+     <string name="media_service_unknown_page">Halaman tidak dikenal</string>
+     <string name="media_service_no_items">Item tidak ditemukan</string>
+-    <string name="media_service_auth_expired">Silakan buka aplikasi di ponsel untuk masuk ke server Jellyfin Anda.</string>
++    <string name="media_service_auth_expired">Silakan buka aplikasi di ponsel untuk masuk ke server Hearth Anda.</string>
+     <string name="media_service_car_section_audiobooks">Buku Audio</string>
+ </resources>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index 176d9d47..75ef11fc 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -10,7 +10,7 @@
+     <string name="pref_category_video_player">Video player nativo</string>
+     <string name="pref_music_notification_always_dismissible_title">Notifiche del player rimovibili</string>
+     <string name="pref_category_music_player">Player Musicale</string>
+-    <string name="activity_name_settings">Impostazioni Jellyfin</string>
++    <string name="activity_name_settings">Impostazioni Hearth</string>
+     <string name="connect_button_text">Connetti</string>
+     <string name="host_input_hint">Host</string>
+     <string name="connect_to_server_title">Connetti al Server</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_app">Player video esterno</string>
+     <string name="external_player_system_default_description">Lascia la decisione del lettore al sistema, alcuni lettori possono essere non completamente compatibili.</string>
+     <string name="music_notification_channel_description">Utilizzato per i controlli di riproduzione musicale</string>
+-    <string name="music_notification_channel">Lettore musicale Jellyfin</string>
++    <string name="music_notification_channel">Lettore musicale Hearth</string>
+     <string name="media_service_car_item_no_title">Senza titolo</string>
+     <string name="media_service_car_section_genres">Generi</string>
+     <string name="media_service_car_section_songs">Canzoni</string>
+@@ -102,7 +102,7 @@
+     <string name="pref_subtitle_style_summary">È possibile modificare lo stile dei sottotitoli nelle impostazioni di Android</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">Impedisci la transcodifica e mostra i sottotitoli solo con lo stile di base. Lo stile avanzato dei sottotitoli non sarà disponibile se abilitato.</string>
+     <string name="pref_subtitle_style">Personalizza lo stile dei sottotitoli</string>
+-    <string name="bluetooth_permission_message">Per rilevare quando le cuffie o gli speaker wireless si disconnettono l\'app necessita dell\'accesso Bluetooth. Su Android questo permesso è descritto come accesso ai dispositivi nelle vicinanze ed avvisa che i dispositivi Bluetooth possono essere usati per dedurre la posizione attuale. L\'app Jellyfin tuttavia non userà mai questo permesso per rilevare la tua posizione.</string>
++    <string name="bluetooth_permission_message">Per rilevare quando le cuffie o gli speaker wireless si disconnettono l\'app necessita dell\'accesso Bluetooth. Su Android questo permesso è descritto come accesso ai dispositivi nelle vicinanze ed avvisa che i dispositivi Bluetooth possono essere usati per dedurre la posizione attuale. L\'app Hearth tuttavia non userà mai questo permesso per rilevare la tua posizione.</string>
+     <string name="bluetooth_permission_title">Consentire accesso Bluetooth\?</string>
+     <string name="bluetooth_permission_continue">Continua</string>
+     <string name="bluetooth_permission_granted">Il permesso Bluetooth è stato concesso</string>
+@@ -131,7 +131,7 @@
+     <string name="special_episode">Speciale</string>
+     <string name="media_service_unknown_page">Pagina sconosciuta</string>
+     <string name="media_service_no_items">Nessun elemento trovato</string>
+-    <string name="media_service_auth_expired">Si prega di aprire l\'applicazione dal telefono per accedere al server Jellyfin.</string>
++    <string name="media_service_auth_expired">Si prega di aprire l\'applicazione dal telefono per accedere al server Hearth.</string>
+     <string name="media_service_car_section_favorites">Preferiti</string>
+     <string name="media_service_car_section_audiobooks">Audiolibri</string>
+     <string name="network_buffer_large">Grande</string>
+diff --git a/app/src/main/res/values-iw/strings.xml b/app/src/main/res/values-iw/strings.xml
+index 082c9d7c..ace6cc29 100644
+--- a/app/src/main/res/values-iw/strings.xml
++++ b/app/src/main/res/values-iw/strings.xml
+@@ -27,7 +27,7 @@
+     <string name="notification_action_rewind">החזר לאחור</string>
+     <string name="notification_action_next">הבא</string>
+     <string name="menu_item_auto">אוטומטי</string>
+-    <string name="activity_name_settings">הגדרות Jellyfin</string>
++    <string name="activity_name_settings">הגדרות Hearth</string>
+     <string name="video_player_external">נגן חיצוני</string>
+     <string name="dialog_web_view_outdated">WebView מיושן</string>
+     <string name="connect_to_server_title">התחבר לשרת</string>
+@@ -48,7 +48,7 @@
+     <string name="pref_category_music_player">נגן מוזיקה</string>
+     <string name="pref_exoplayer_allow_brightness_volume_gesture">מחוות בהירות ועוצמת קול</string>
+     <string name="mobile_data_and_roaming">נתונים סלולריים ורשתות בנדידה</string>
+-    <string name="music_notification_channel">נגן מוזיקה של Jellyfin</string>
++    <string name="music_notification_channel">נגן מוזיקה של Hearth</string>
+     <string name="media_service_item_not_found">פריט מדיה לא נמצא</string>
+     <string name="player_error_unspecific_exception">משהו השתבש עם הנגן</string>
+     <string name="button_use_different_server">השתמש בשרת אחר</string>
+@@ -108,7 +108,7 @@
+     <string name="bluetooth_permission_title">לאפשר גישה בבלוטות׳\?</string>
+     <string name="bluetooth_permission_continue">המשך</string>
+     <string name="bluetooth_permission_granted">הוענקה גישה לבלוטות׳</string>
+-    <string name="bluetooth_permission_message">כדי לזהות מתי אוזניות או רמקולים מנותקים, היישומון צריך גישה לבלוטות׳. ב־Android, ההרשאה הזאת מתוארת כגישה להתקנים סמוכים ומזהירה שהתקני בלוטות׳ יכולים לשמש להסקת המיקום הנוכחי שלך. עם זאת, היישומון של Jellyfin אף פעם לא ישתמש בהרשאה הזאת כדי לאתר את המקום שלך.</string>
++    <string name="bluetooth_permission_message">כדי לזהות מתי אוזניות או רמקולים מנותקים, היישומון צריך גישה לבלוטות׳. ב־Android, ההרשאה הזאת מתוארת כגישה להתקנים סמוכים ומזהירה שהתקני בלוטות׳ יכולים לשמש להסקת המיקום הנוכחי שלך. עם זאת, היישומון של Hearth אף פעם לא ישתמש בהרשאה הזאת כדי לאתר את המקום שלך.</string>
+     <string name="wifi_only_summary">הורדת מדיה באמצעות WiFi בלבד.</string>
+     <string name="mobile_data_summary">הורדת מדיה באמצעות WiFi ונתונים סלולרים.</string>
+     <string name="mobile_data_and_roaming_summary">הורדת מדיה באמצעות WiFi, נתונים סלולריים ורשתות בנדידה.</string>
+@@ -141,7 +141,7 @@
+     <string name="network_buffer_extra_large_description">גודל באפר מקסימלי, מיועד לחיבורים איטיים או לוויניים</string>
+     <string name="media_service_unknown_page">עמוד לא ידוע</string>
+     <string name="media_service_no_items">לא נמצאו פריטים</string>
+-    <string name="media_service_auth_expired">נא לפתוח את האפליקציה בטלפון כדי להתחבר לשרת Jellyfin שלך.</string>
++    <string name="media_service_auth_expired">נא לפתוח את האפליקציה בטלפון כדי להתחבר לשרת Hearth שלך.</string>
+     <string name="media_service_invalid_id">מזהה פריט שגוי</string>
+     <string name="media_service_car_section_favorites">מועדפים</string>
+     <string name="media_service_car_section_audiobooks">ספרים מוקלטים</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index 1432ac1d..32cc4819 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -40,7 +40,7 @@
+     <string name="pref_category_video_player">ビデオプレーヤー</string>
+     <string name="pref_music_notification_always_dismissible_title">削除可能なプレイヤー通知</string>
+     <string name="pref_category_music_player">ミュージックプレーヤー</string>
+-    <string name="activity_name_settings">Jellyfinの設定</string>
++    <string name="activity_name_settings">Hearthの設定</string>
+     <string name="external_player_unknown_error">外部のプレーヤーに不明なエラーがあります。プレイバックトラッキングが無効になっています。</string>
+     <string name="external_player_invalid_player">有効な外部のプレーヤーが選択されていません。プレイバックトラッキングが無効になっています。</string>
+     <string name="external_player_not_supported_yet">選択している外部のプレーヤーの再生記録がまだサポートされていません。開発元にご連絡してください。</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">MPV プレーヤー</string>
+     <string name="external_player_app">外部プレーヤーアプリ</string>
+     <string name="music_notification_channel_description">音楽再生のコントロールに使われます</string>
+-    <string name="music_notification_channel">Jellyfin ミュージック プレイヤー</string>
++    <string name="music_notification_channel">Hearth ミュージック プレイヤー</string>
+     <string name="media_service_car_item_no_title">タイトルなし</string>
+     <string name="media_service_car_section_genres">ジャンル</string>
+     <string name="media_service_car_section_songs">曲</string>
+@@ -104,7 +104,7 @@
+     <string name="menu_item_hardware_decoding">ハードウェアデコード</string>
+     <string name="pref_subtitle_style">字幕スタイルのカスタマイズ</string>
+     <string name="pref_subtitle_style_summary">Androidの設定で字幕のスタイルを変更できます</string>
+-    <string name="bluetooth_permission_message">ワイヤレスヘッドフォンやスピーカーの接続が切れたことを検出するために、アプリはBluetoothへのアクセス権限を必要とします。Androidでは、この権限は近くのデバイスへのアクセスとして説明されており、Bluetoothデバイスを使用して現在の位置情報を推測できることが警告されます。ただし、Jellyfin アプリはこの権限を使用してあなたの位置情報を検出することは決してありません。</string>
++    <string name="bluetooth_permission_message">ワイヤレスヘッドフォンやスピーカーの接続が切れたことを検出するために、アプリはBluetoothへのアクセス権限を必要とします。Androidでは、この権限は近くのデバイスへのアクセスとして説明されており、Bluetoothデバイスを使用して現在の位置情報を推測できることが警告されます。ただし、Hearth アプリはこの権限を使用してあなたの位置情報を検出することは決してありません。</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">トランスコーディングを防止し、基本的なスタイルの字幕のみを表示します。有効にすると、高度な字幕スタイルは使用できません。</string>
+     <string name="pref_exoplayer_direct_play_ass">直接再生時にSSA/ASS字幕を許可する</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">ランドスケープモードの動画を横向きで再生する</string>
+@@ -131,7 +131,7 @@
+     <string name="special_episode">スペシャル</string>
+     <string name="media_service_unknown_page">ページが見つかりません</string>
+     <string name="media_service_no_items">アイテムが見つかりません</string>
+-    <string name="media_service_auth_expired">お使いのスマートフォンでアプリを開いて、Jellyfinサーバーにサインインしてください。</string>
++    <string name="media_service_auth_expired">お使いのスマートフォンでアプリを開いて、Hearthサーバーにサインインしてください。</string>
+     <string name="media_service_invalid_id">無効なアイテムID</string>
+     <string name="media_service_car_section_favorites">お気に入り</string>
+     <string name="media_service_car_section_audiobooks">オーディオブック</string>
+diff --git a/app/src/main/res/values-ka/strings.xml b/app/src/main/res/values-ka/strings.xml
+index cc642889..13cbf930 100644
+--- a/app/src/main/res/values-ka/strings.xml
++++ b/app/src/main/res/values-ka/strings.xml
+@@ -23,7 +23,7 @@
+     <string name="available_servers_title">ხელმისაწვდომი სერვერები</string>
+     <string name="button_use_different_server">გამოიყენეთ სხვა სერვერი</string>
+     <string name="bluetooth_permission_title">გსურთ ბლუთუსზე წვდომის დაშვება?</string>
+-    <string name="bluetooth_permission_message">უსადენო ყურსასმენების ან დინამიკების დასაკვშირებლად და გამოსაყენებლად, აპლიკაციას სჭირდება Bluetooth-ის გამოყენების უფლება. Android-ზე ეს უფლება აღწერილია როგორც „ახლო მდებარეობაზე მოწყობილობების წვდომა“ და გაძლევთ გაფრთხილებას, რომ Bluetoot მოწყობილობები შეიძლება გამოყენებულ იქნას თქვენი ადგილმდებარეობის განსასაზღვრად. თუმცა, Jellyfin აპლიკაცია არასოდეს გამოიყენებს ამ უფლებას თქვენი ადგილმდებარეობის დასადგენად.</string>
++    <string name="bluetooth_permission_message">უსადენო ყურსასმენების ან დინამიკების დასაკვშირებლად და გამოსაყენებლად, აპლიკაციას სჭირდება Bluetooth-ის გამოყენების უფლება. Android-ზე ეს უფლება აღწერილია როგორც „ახლო მდებარეობაზე მოწყობილობების წვდომა“ და გაძლევთ გაფრთხილებას, რომ Bluetoot მოწყობილობები შეიძლება გამოყენებულ იქნას თქვენი ადგილმდებარეობის განსასაზღვრად. თუმცა, Hearth აპლიკაცია არასოდეს გამოიყენებს ამ უფლებას თქვენი ადგილმდებარეობის დასადგენად.</string>
+     <string name="bluetooth_permission_continue">გაგრძელება</string>
+     <string name="bluetooth_permission_granted">Bluetooth კავშირი დამყარებულია</string>
+     <string name="battery_optimizations_message">გთხოვთ, გამორთოთ ბატარეის ოპტიმიზაცია ვიდეოს გაშვებისათვის, როდესაც ეკრანი გამორთულია.</string>
+@@ -45,7 +45,7 @@
+     <string name="media_service_car_section_songs">სიმღერები</string>
+     <string name="media_service_car_section_genres">ჟანრი</string>
+     <string name="media_service_car_item_no_title">სათაური არ მოიძებნა</string>
+-    <string name="music_notification_channel">Jellyfin მუსიკის პლეერი</string>
++    <string name="music_notification_channel">Hearth მუსიკის პლეერი</string>
+     <string name="music_notification_channel_description">გამოიყენება მუსიკის დაკვრის კონტროლისთვის</string>
+     <string name="notification_action_previous">წინ</string>
+     <string name="notification_action_rewind">უკან</string>
+@@ -80,7 +80,7 @@
+     <string name="network_buffer_large">დიდი</string>
+     <string name="media_service_car_section_favorites">რჩეულები</string>
+     <string name="media_service_car_section_audiobooks">აუდიოწიგნები</string>
+-    <string name="activity_name_settings">Jellyfin-ის მორგება</string>
++    <string name="activity_name_settings">Hearth-ის მორგება</string>
+     <string name="pref_category_music_player">მუსიკის დამკვრელი</string>
+     <string name="pref_category_video_player">ვიდეოს დამკვრელი</string>
+     <string name="video_player_web">ვების დამკვრელი</string>
+diff --git a/app/src/main/res/values-kk/strings.xml b/app/src/main/res/values-kk/strings.xml
+index 028d1ccf..ecb867d3 100644
+--- a/app/src/main/res/values-kk/strings.xml
++++ b/app/src/main/res/values-kk/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_video_player_type_title">Beine oinatqyş türı</string>
+     <string name="pref_category_video_player">Beine oinatqyşy</string>
+     <string name="pref_category_music_player">Muzyka oinatqyşy</string>
+-    <string name="activity_name_settings">Jellyfin parametrlerı</string>
++    <string name="activity_name_settings">Hearth parametrlerı</string>
+     <string name="external_player_invalid_play_method">Jaramsyz oinatu ädısı.</string>
+     <string name="playback_info_and_x_more">…jäne %d köbırek</string>
+     <string name="playback_info_audio_streams">Dybys ağymdary</string>
+@@ -29,7 +29,7 @@
+     <string name="notification_action_rewind">Şegındıru</string>
+     <string name="notification_action_previous">Aldyñğy</string>
+     <string name="music_notification_channel_description">Muzyka oinatudy basqaru üşın qoldanylady</string>
+-    <string name="music_notification_channel">Jellyfin muzyka oinatqyşy</string>
++    <string name="music_notification_channel">Hearth muzyka oinatqyşy</string>
+     <string name="media_service_car_item_no_title">Atauy joq</string>
+     <string name="media_service_car_section_genres">Janrlar</string>
+     <string name="media_service_car_section_songs">Äuender</string>
+diff --git a/app/src/main/res/values-ko/strings.xml b/app/src/main/res/values-ko/strings.xml
+index 499239e4..143403e0 100644
+--- a/app/src/main/res/values-ko/strings.xml
++++ b/app/src/main/res/values-ko/strings.xml
+@@ -14,7 +14,7 @@
+     <string name="pref_category_video_player">비디오 재생기</string>
+     <string name="pref_music_notification_always_dismissible_title">지울 수 있는 음악 플레이어 알림</string>
+     <string name="pref_category_music_player">음악 플레이어</string>
+-    <string name="activity_name_settings">Jellyfin 설정</string>
++    <string name="activity_name_settings">Hearth 설정</string>
+     <string name="playback_info_and_x_more">...그리고 %d 만큼 더</string>
+     <string name="playback_info_audio_streams">오디오 스트림</string>
+     <string name="playback_info_video_streams">비디오 스트림</string>
+@@ -81,7 +81,7 @@
+     <string name="playback_info_stream_unknown_title">알 수 없는 타이틀</string>
+     <string name="player_error_unsupported_content">이 기기에서 재생할 수 없는 미디어</string>
+     <string name="music_notification_channel_description">음악 재생 컨트롤에 사용됩니다</string>
+-    <string name="music_notification_channel">Jellyfin 음악 플레이어</string>
++    <string name="music_notification_channel">Hearth 음악 플레이어</string>
+     <string name="connection_error_unsupported_version_or_product">지원되지 않는 버전 또는 제품</string>
+     <string name="pref_exoplayer_remember_brightness">화면 밝기 기억</string>
+     <string name="video_player_integrated">내장 플레이어</string>
+@@ -98,7 +98,7 @@
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">가로 모드 비디오를 가로 모드로 재생 시작</string>
+     <string name="pref_subtitle_style_summary">안드로이드 설정에서 자막 스타일을 변경할 수 있습니다</string>
+     <string name="bluetooth_permission_title">Bluetooth 권한을 허용 하시겠습니까?</string>
+-    <string name="bluetooth_permission_message">Jellyfin은 무선 헤드폰이나 스피커의 연결 해제 감지를 위해 Bluetooth 권한이 필요합니다. Android에서 근처 기기 액세스 권한으로 표시되며, 기기 간 상대적 위치를 파악할 수 있다고 경고할 수 있습니다. 하지만 Jellyfin은 사용자의 위치 정보를 얻기 위해 이 권한을 사용하지 않습니다.</string>
++    <string name="bluetooth_permission_message">Hearth은 무선 헤드폰이나 스피커의 연결 해제 감지를 위해 Bluetooth 권한이 필요합니다. Android에서 근처 기기 액세스 권한으로 표시되며, 기기 간 상대적 위치를 파악할 수 있다고 경고할 수 있습니다. 하지만 Hearth은 사용자의 위치 정보를 얻기 위해 이 권한을 사용하지 않습니다.</string>
+     <string name="bluetooth_permission_continue">계속</string>
+     <string name="bluetooth_permission_granted">Bluetooth 접근 권한이 허용되었습니다</string>
+     <string name="pref_exoplayer_direct_play_ass">직접 플레이시 SSA/ASS 자막 허용</string>
+diff --git a/app/src/main/res/values-lt/strings.xml b/app/src/main/res/values-lt/strings.xml
+index 66a2b221..86174717 100644
+--- a/app/src/main/res/values-lt/strings.xml
++++ b/app/src/main/res/values-lt/strings.xml
+@@ -7,7 +7,7 @@
+     <string name="network_message">Ar norite leisti duomenų siuntimą per mobilius arba tarptinklinius tinklus? Gali būti taikomi tiekėjo mokesčiai. Šį nustatymą galėsite pakeisti vėliau.</string>
+     <string name="network_title">Leidžiamos tinklo rūšys</string>
+     <string name="battery_optimizations_message">Prašome išjungti baterijos optimizavimą, tam kad medijos atkūrimas veiktų išjungus ekraną.</string>
+-    <string name="activity_name_settings">Jellyfin Nustatymai</string>
++    <string name="activity_name_settings">Hearth Nustatymai</string>
+     <string name="external_player_unknown_error">Nežinoma išorinio grotuvo klaida. Atkūrimo sekimas išjungtas.</string>
+     <string name="external_player_invalid_player">Nepasirinktas tinkamas išorinis grotuvas. Atkūrimo sekimas išjungtas.</string>
+     <string name="external_player_not_supported_yet">Atkūrimo sekimas dar nepalaikomas pasirinktame išoriniame grotuve. Susisiekite su kūrėjais dėl jo palaikymo pridėjimo.</string>
+@@ -32,7 +32,7 @@
+     <string name="notification_action_rewind">Atsukti</string>
+     <string name="notification_action_previous">Ankstesnis</string>
+     <string name="music_notification_channel_description">Naudojamas muzikos atkūrimo valdikliams</string>
+-    <string name="music_notification_channel">Jellyfin Muzikos Grotuvas</string>
++    <string name="music_notification_channel">Hearth Muzikos Grotuvas</string>
+     <string name="media_service_car_item_no_title">Be pavadinimo</string>
+     <string name="media_service_car_section_genres">Žanrai</string>
+     <string name="media_service_car_section_songs">Dainos</string>
+@@ -84,7 +84,7 @@
+     </plurals>
+     <string name="menu_item_hardware_decoding">Aparatūrinis dekodavimas</string>
+     <string name="bluetooth_permission_title">Leisti Bluetooth prieigą?</string>
+-    <string name="bluetooth_permission_message">Programa reikalauja Bluetooth prieigos, kad atpažinti kada atjungiamos bevielės ausinės ar garsiakalbiai. Android operacinėje sistemoje, tai vadinama prieiga prie artimų įrenginių, bei joje įspėjama, kad Bluetooth įrenginiai gali būti naudojami gauti dabartinę lokaciją. Jellyfin programa niekada nenaudos šios prieigos aptikti lokaciją.</string>
++    <string name="bluetooth_permission_message">Programa reikalauja Bluetooth prieigos, kad atpažinti kada atjungiamos bevielės ausinės ar garsiakalbiai. Android operacinėje sistemoje, tai vadinama prieiga prie artimų įrenginių, bei joje įspėjama, kad Bluetooth įrenginiai gali būti naudojami gauti dabartinę lokaciją. Hearth programa niekada nenaudos šios prieigos aptikti lokaciją.</string>
+     <string name="menu_item_auto">Automatiškai</string>
+     <string name="video_player_native_description">Remiantis ExoPlayer, palaikoma daugiau vaizdo įrašų formatų ir kodekų, jis labiau integruotas į operacinę sistemą</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Paleisti horizontaliojo režimo vaizdo įrašus horizontalia orientacija</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Specialus</string>
+     <string name="media_service_unknown_page">Nežinomas puslapis</string>
+     <string name="media_service_no_items">Nerasta jokių elementų</string>
+-    <string name="media_service_auth_expired">Norėdami prisijungti prie Jellyfin serverio, atidarykite programėlę savo telefone.</string>
++    <string name="media_service_auth_expired">Norėdami prisijungti prie Hearth serverio, atidarykite programėlę savo telefone.</string>
+     <string name="media_service_car_section_favorites">Mėgstami</string>
+     <string name="media_service_car_section_audiobooks">Audio knygos</string>
+     <string name="media_service_car_section_playlists">Grojaraščiai</string>
+diff --git a/app/src/main/res/values-lv/strings.xml b/app/src/main/res/values-lv/strings.xml
+index 89134858..d3aec246 100644
+--- a/app/src/main/res/values-lv/strings.xml
++++ b/app/src/main/res/values-lv/strings.xml
+@@ -7,7 +7,7 @@
+     <string name="network_message">Vai atļaut lejupielādi izmantojot mobilos vai viesabonēšanas tīklus? Var tikt piemērota papildus maksa no pakalpojuma piedāvātāja. Šo opciju var mainīt vēlāk iestatījumos.</string>
+     <string name="network_title">Atļautie Tīkla Veidi</string>
+     <string name="battery_optimizations_message">Lūdzu atspējo baterijas optimizāciju lai atskaņotu saturu kamēr ekrāns ir izslēgts.</string>
+-    <string name="activity_name_settings">Jellyfin Iestatījumi</string>
++    <string name="activity_name_settings">Hearth Iestatījumi</string>
+     <string name="external_player_unknown_error">Nezināma kļūme ārējā atskaņotājā. Atskaņošanas izsekošana atspējota.</string>
+     <string name="external_player_invalid_player">Nav izvēlēts atbilstošs ārējais atskaņotājs. Atskaņošanas izsekošana atspējota.</string>
+     <string name="external_player_not_supported_yet">Atskaņošanas izsekošana vēl nav atbalstīta izvēlētajā ārējā atskaņotājā. Kontaktējaties ar izstrādātājiem, lai pievienotu atbalstu.</string>
+@@ -25,7 +25,7 @@
+     <string name="notification_action_rewind">Attīt</string>
+     <string name="notification_action_previous">Iepriekšējais</string>
+     <string name="music_notification_channel_description">Lietots mūzikas atskaņošanas pārvaldībai</string>
+-    <string name="music_notification_channel">Jellyfin Mūzikas Atskaņotājs</string>
++    <string name="music_notification_channel">Hearth Mūzikas Atskaņotājs</string>
+     <string name="media_service_car_item_no_title">Nav nosaukuma</string>
+     <string name="media_service_car_section_genres">Žanri</string>
+     <string name="media_service_car_section_songs">Dziesmas</string>
+@@ -100,7 +100,7 @@
+     <string name="pref_subtitle_style_summary">Subtitru stilu varat mainīt Android iestatījumos</string>
+     <string name="pref_music_notification_always_dismissible_title">Noraidāmi atskaņotāja paziņojumi</string>
+     <string name="bluetooth_permission_title">Atļaut Bluetooth piekļuvi?</string>
+-    <string name="bluetooth_permission_message">Lai noteiktu, kad bezvadu austiņas vai skaļruņi ir atvienoti, lietotnei ir nepieciešama Bluetooth piekļuve. Android operētājsistēmā šī atļauja ir aprakstīta kā piekļuve tuvējām ierīcēm un brīdina, ka Bluetooth ierīces var tikt izmantotas, lai noteiktu pašreizējo atrašanās vietu. Tomēr lietotne Jellyfin nekad neizmantos šo atļauju, lai noteiktu jūsu atrašanās vietu.</string>
++    <string name="bluetooth_permission_message">Lai noteiktu, kad bezvadu austiņas vai skaļruņi ir atvienoti, lietotnei ir nepieciešama Bluetooth piekļuve. Android operētājsistēmā šī atļauja ir aprakstīta kā piekļuve tuvējām ierīcēm un brīdina, ka Bluetooth ierīces var tikt izmantotas, lai noteiktu pašreizējo atrašanās vietu. Tomēr lietotne Hearth nekad neizmantos šo atļauju, lai noteiktu jūsu atrašanās vietu.</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">Novērst pārkodēšanu un rādīt subtitrus tikai ar pamata stilu. Ja šī opcija ir iespējota, uzlabota subtitru stilizācija nebūs pieejama.</string>
+     <string name="external_player_vlc_player_description">Bezmaksas un atklātā pirmkoda daudzplatformu multivides atskaņotājs, kas atskaņo lielāko daļu multivides failu.</string>
+     <string name="wifi_only_summary">Multivide tiks lejupielādēta, izmantojot tikai WiFi.</string>
+diff --git a/app/src/main/res/values-mk/strings.xml b/app/src/main/res/values-mk/strings.xml
+index 21650e4d..ee680715 100644
+--- a/app/src/main/res/values-mk/strings.xml
++++ b/app/src/main/res/values-mk/strings.xml
+@@ -15,7 +15,7 @@
+     <string name="media_service_car_section_albums">Албуми</string>
+     <string name="media_service_car_section_artists">Изведувачи</string>
+     <string name="media_service_car_section_songs">Песни</string>
+-    <string name="music_notification_channel">Jellyfin плеер за музика</string>
++    <string name="music_notification_channel">Hearth плеер за музика</string>
+     <string name="music_notification_channel_description">Се користи за контрола на пуштање на музика</string>
+     <string name="notification_action_previous">Претходно</string>
+     <string name="notification_action_play">Пушти</string>
+@@ -31,7 +31,7 @@
+     <string name="menu_item_none">Ниедно</string>
+     <string name="menu_item_auto">Автоматски</string>
+     <string name="external_player_invalid_play_method">Неважечки метод за репродукција.</string>
+-    <string name="activity_name_settings">Jellyfin Поставки</string>
++    <string name="activity_name_settings">Hearth Поставки</string>
+     <string name="pref_category_music_player">Плеер за музика</string>
+     <string name="pref_category_video_player">Плеер за видео</string>
+     <string name="pref_video_player_type_title">Тип на видео плеер</string>
+@@ -67,7 +67,7 @@
+     <string name="choose_server_button_text">Изберете сервер</string>
+     <string name="available_servers_title">Достапни сервери</string>
+     <string name="button_use_different_server">Користи друг сервер</string>
+-    <string name="bluetooth_permission_message">За да открие кога се исклучени безжични слушалки или звучници, апликацијата бара пристап до Bluetooth. На Android, оваа дозвола е опишана како пристап до уредите во близина и предупредува дека уредите со Bluetooth може да се користат за да се открие моменталната локација. Сепак, апликацијата Jellyfin никогаш нема да ја користи оваа дозвола за да ја открие вашата локација.</string>
++    <string name="bluetooth_permission_message">За да открие кога се исклучени безжични слушалки или звучници, апликацијата бара пристап до Bluetooth. На Android, оваа дозвола е опишана како пристап до уредите во близина и предупредува дека уредите со Bluetooth може да се користат за да се открие моменталната локација. Сепак, апликацијата Hearth никогаш нема да ја користи оваа дозвола за да ја открие вашата локација.</string>
+     <string name="bluetooth_permission_granted">Беше дадена дозвола за Bluetooth</string>
+     <string name="battery_optimizations_message">Оневозможете ја оптимизацијата на батеријата за репродукција на медиумски содржини додека екранот е исклучен.</string>
+     <string name="network_message">Дали сакате да дозволите преземањето да работи преку мобилни податоци или мрежи во роаминг? Вашиот мобилен оператор може да ви наплати за ова.</string>
+diff --git a/app/src/main/res/values-mn/strings.xml b/app/src/main/res/values-mn/strings.xml
+index 2598522b..f3997ea2 100644
+--- a/app/src/main/res/values-mn/strings.xml
++++ b/app/src/main/res/values-mn/strings.xml
+@@ -30,7 +30,7 @@
+     <string name="available_servers_title">Боломжит серверүүд</string>
+     <string name="button_use_different_server">Өөр сервер ашиглах</string>
+     <string name="bluetooth_permission_title">Bluetooth-г зөвшөөрөх үү?</string>
+-    <string name="bluetooth_permission_message">Утасгүй чихэвч эсвэл чанга яригч салсаныг илрүүлэхийн тулд програмд Bluetooth-д нэвтрэх эрх шаардлагатай. Android-д энэ эрхийг ойролцоох төхөөрөмжүүдэд нэвтрэх эрх гэж тодорхойлдог бөгөөд Bluetooth төхөөрөмжүүдийг ашиглан одоогийн байршлыг тодорхойлж болзошгүй гэж анхааруулдаг. Гэсэн ч Jellyfin аппликейшн энэ эрхийг таны байршлыг илрүүлэхэд ашиглахгүй.</string>
++    <string name="bluetooth_permission_message">Утасгүй чихэвч эсвэл чанга яригч салсаныг илрүүлэхийн тулд програмд Bluetooth-д нэвтрэх эрх шаардлагатай. Android-д энэ эрхийг ойролцоох төхөөрөмжүүдэд нэвтрэх эрх гэж тодорхойлдог бөгөөд Bluetooth төхөөрөмжүүдийг ашиглан одоогийн байршлыг тодорхойлж болзошгүй гэж анхааруулдаг. Гэсэн ч Hearth аппликейшн энэ эрхийг таны байршлыг илрүүлэхэд ашиглахгүй.</string>
+     <string name="bluetooth_permission_continue">Үргэлжлүүлэх</string>
+     <string name="bluetooth_permission_granted">Bluetooth-д нэвтрэх эрх олгогдсон</string>
+     <string name="battery_optimizations_message">Дэлгэц унтраалттай байх үед медиа тоглуулахад зайны оновчлолыг идэвхгүй болгоно уу.</string>
+@@ -49,7 +49,7 @@
+     <string name="media_service_car_section_recents">Саяхан тоглуулсан</string>
+     <string name="media_service_car_section_albums">Цомгууд</string>
+     <string name="media_service_car_item_no_title">Гарчиггүй</string>
+-    <string name="music_notification_channel">Jellyfin Хөгжим Тоглуулагч</string>
++    <string name="music_notification_channel">Hearth Хөгжим Тоглуулагч</string>
+     <string name="music_notification_channel_description">Хөгжим тоглуулах хяналтуудад ашиглагдана</string>
+     <string name="notification_action_previous">Өмнөх</string>
+     <string name="notification_action_rewind">Буцах</string>
+@@ -75,7 +75,7 @@
+     <string name="external_player_not_supported_yet">Сонгосон гадаад тоглуулагчид тоглуулах явцыг хянах дэмжлэг одоогоор байхгүй байна. Үүнийг нэмэхийн тулд хөгжүүлэгчидтэй холбогдоно уу.</string>
+     <string name="external_player_invalid_player">Хүчинтэй гадаад тоглуулагч сонгогдоогүй байна. Тоглуулах хяналт идэвхгүй боллоо.</string>
+     <string name="external_player_unknown_error">Гадаад тоглуулагчид тодорхойгүй алдаа гарлаа. Тоглуулах хяналт идэвхгүй боллоо.</string>
+-    <string name="activity_name_settings">Jellyfin тохиргоо</string>
++    <string name="activity_name_settings">Hearth тохиргоо</string>
+     <string name="pref_category_music_player">Хөгжим тоглуулагч</string>
+     <string name="pref_music_notification_always_dismissible_title">Хаах боломжтой тоглуулагч мэдэгдэл</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">Мэдэгдлийг зөвхөн тоглуулахыг түр зогсоосон үед хааж болно</string>
+diff --git a/app/src/main/res/values-nb-rNO/strings.xml b/app/src/main/res/values-nb-rNO/strings.xml
+index 009b9c57..4b119eb5 100644
+--- a/app/src/main/res/values-nb-rNO/strings.xml
++++ b/app/src/main/res/values-nb-rNO/strings.xml
+@@ -20,7 +20,7 @@
+ \nVennligst sjekk tjenernavnet og nettverkstilkoblingen.</string>
+     <string name="pref_exoplayer_allow_background_audio">Bakgrunnslyd</string>
+     <string name="pref_category_music_player">Musikkspiller</string>
+-    <string name="activity_name_settings">Jellyfin-innstillinger</string>
++    <string name="activity_name_settings">Hearth-innstillinger</string>
+     <string name="playback_info_and_x_more">…og %d mer</string>
+     <string name="playback_info_play_method">Avspillingsmetode: %s</string>
+     <string name="notification_action_stop">Stopp</string>
+@@ -53,7 +53,7 @@
+     <string name="external_player_mpv_description">En enkel, liten og lett fri videospiller. Den støtter et bredt utvalg av mediefilformater.</string>
+     <string name="external_player_app">Ekstern avspiller-app</string>
+     <string name="music_notification_channel_description">Brukes til kontroller for avspilling av musikk</string>
+-    <string name="music_notification_channel">Jellyfin musikkspiller</string>
++    <string name="music_notification_channel">Hearth musikkspiller</string>
+     <string name="media_service_car_item_no_title">Uten tittel</string>
+     <string name="media_service_car_section_genres">Sjangere</string>
+     <string name="media_service_car_section_songs">Sanger</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_continue">Fortsett</string>
+     <string name="bluetooth_permission_title">Tillate Bluetooth-tilgang\?</string>
+     <string name="bluetooth_permission_granted">Bluetooth-tillatelse ble gitt</string>
+-    <string name="bluetooth_permission_message">For å oppdage når trådløse hodetelefoner eller høyttalere er frakoblet, krever appen Bluetooth-tilgang. På Android beskrives denne tillatelsen som tilgang til enheter i nærheten, og advarer om at Bluetooth-enheter kan brukes til å utlede gjeldende posisjon. Jellyfin-appen vil imidlertid aldri bruke denne tillatelsen til å oppdage posisjonen din.</string>
++    <string name="bluetooth_permission_message">For å oppdage når trådløse hodetelefoner eller høyttalere er frakoblet, krever appen Bluetooth-tilgang. På Android beskrives denne tillatelsen som tilgang til enheter i nærheten, og advarer om at Bluetooth-enheter kan brukes til å utlede gjeldende posisjon. Hearth-appen vil imidlertid aldri bruke denne tillatelsen til å oppdage posisjonen din.</string>
+     <string name="wifi_only_summary">Media lastes kun ned på WiFi.</string>
+     <string name="mobile_data_summary">Media vil ikke bli lastet ned over WiFi og mobilnett.</string>
+     <string name="mobile_data_and_roaming_summary">Media vil bli lastet ned over WiFi, roaming- og mobilnett.</string>
+diff --git a/app/src/main/res/values-nl/strings.xml b/app/src/main/res/values-nl/strings.xml
+index 63c3c7cb..05eaab4d 100644
+--- a/app/src/main/res/values-nl/strings.xml
++++ b/app/src/main/res/values-nl/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Videospeler</string>
+     <string name="pref_music_notification_always_dismissible_title">Wegveegbare melding speler</string>
+     <string name="pref_category_music_player">Muziekspeler</string>
+-    <string name="activity_name_settings">Jellyfin-instellingen</string>
++    <string name="activity_name_settings">Hearth-instellingen</string>
+     <string name="menu_item_none">Geen</string>
+     <string name="external_player_unknown_error">Onbekende fout in externe speler. Volgen van afspelen uitgeschakeld.</string>
+     <string name="external_player_invalid_player">Geen geldige externe speler geselecteerd. Volgen van afspelen uitgeschakeld.</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_vlc_player">VLC Player</string>
+     <string name="external_player_mx_player_free_description">Krachtige videospeler met geavanceerde hardwareversnelling en ondersteuning voor ondertiteling.</string>
+     <string name="music_notification_channel_description">Gebruikt voor muziekafspeelknoppen</string>
+-    <string name="music_notification_channel">Jellyfin-muziekspeler</string>
++    <string name="music_notification_channel">Hearth-muziekspeler</string>
+     <string name="media_service_car_item_no_title">Geen titel</string>
+     <string name="media_service_car_section_genres">Genres</string>
+     <string name="media_service_car_section_songs">Nummers</string>
+@@ -104,7 +104,7 @@
+     <string name="button_use_different_server">Andere server gebruiken</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Horizontale video\'s in horizontale oriëntatie starten</string>
+     <string name="bluetooth_permission_continue">Doorgaan</string>
+-    <string name="bluetooth_permission_message">De app vereist Bluetooth-toegang om te detecteren of er een draadloze koptelefoon of luidspreker is aangesloten. Op Android wordt deze machtiging beschreven als \"toegang tot apparaten in de buurt\" met de waarschuwing dat deze kan worden gebruikt om de huidige locatie te achterhalen. De Jellyfin-app zal deze machtiging echter nooit met dat doel gebruiken.</string>
++    <string name="bluetooth_permission_message">De app vereist Bluetooth-toegang om te detecteren of er een draadloze koptelefoon of luidspreker is aangesloten. Op Android wordt deze machtiging beschreven als \"toegang tot apparaten in de buurt\" met de waarschuwing dat deze kan worden gebruikt om de huidige locatie te achterhalen. De Hearth-app zal deze machtiging echter nooit met dat doel gebruiken.</string>
+     <string name="bluetooth_permission_title">Bluetooth-toegang toestaan\?</string>
+     <string name="bluetooth_permission_granted">Bluetooth-toestemming is verleend</string>
+     <string name="mobile_data_summary">Media zal via wifi en mobiele netwerken worden gedownload.</string>
+@@ -141,7 +141,7 @@
+     <string name="media_service_no_items">Geen items gevonden</string>
+     <string name="media_service_invalid_id">Onbekend item-id</string>
+     <string name="media_service_car_section_favorites">Favorieten</string>
+-    <string name="media_service_auth_expired">Open de app op je telefoon om je aan te melden bij je Jellyfin-server.</string>
++    <string name="media_service_auth_expired">Open de app op je telefoon om je aan te melden bij je Hearth-server.</string>
+     <string name="media_service_car_section_audiobooks">Luisterboeken</string>
+     <string name="download_cancel">Annuleren</string>
+     <string name="download_completed">Download voltooid</string>
+diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
+index 2f06fc8c..b3697b1b 100644
+--- a/app/src/main/res/values-pl/strings.xml
++++ b/app/src/main/res/values-pl/strings.xml
+@@ -8,7 +8,7 @@
+     <string name="pref_category_video_player">Odtwarzacz wideo</string>
+     <string name="pref_music_notification_always_dismissible_title">Wyłącz powiadomienia odtwarzacza</string>
+     <string name="pref_category_music_player">Odtwarzacz muzyki</string>
+-    <string name="activity_name_settings">Ustawienia Jellyfin</string>
++    <string name="activity_name_settings">Ustawienia Hearth</string>
+     <string name="playback_info_and_x_more">... i %d wiecej</string>
+     <string name="playback_info_transcoding">Transkodowanie: %b</string>
+     <string name="playback_info_play_method">Metoda odtwarzania: %s</string>
+@@ -19,7 +19,7 @@
+     <string name="notification_action_pause">Pauza</string>
+     <string name="notification_action_play">Odtwórz</string>
+     <string name="notification_action_previous">Poprzednie</string>
+-    <string name="music_notification_channel">Odtwarzacz muzyczny Jellyfin</string>
++    <string name="music_notification_channel">Odtwarzacz muzyczny Hearth</string>
+     <string name="media_service_car_item_no_title">Bez tytułu</string>
+     <string name="media_service_car_section_genres">Gatunki</string>
+     <string name="media_service_car_section_songs">Piosenki</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_continue">Kontynuuj</string>
+     <string name="bluetooth_permission_granted">Zgoda na korzystanie z Bluetooth została przyznana</string>
+     <string name="bluetooth_permission_title">Zezwolić na dostęp do Bluetooth?</string>
+-    <string name="bluetooth_permission_message">Aby wykryć czy bezprzewodowe słuchawki i głośniki zostały rozłączone, aplikacja wymaga dostępu do Bluetooth. W systemie Android to uprawnienie jest opisywane jako dostęp do pobliskich urządzeń i ostrzega, że urządzenia Bluetooth mogą służyć do określania bieżącej lokalizacji. Jednak aplikacja Jellyfin nigdy nie użyje tej zgody do określenia Twojej lokalizacji.</string>
++    <string name="bluetooth_permission_message">Aby wykryć czy bezprzewodowe słuchawki i głośniki zostały rozłączone, aplikacja wymaga dostępu do Bluetooth. W systemie Android to uprawnienie jest opisywane jako dostęp do pobliskich urządzeń i ostrzega, że urządzenia Bluetooth mogą służyć do określania bieżącej lokalizacji. Jednak aplikacja Hearth nigdy nie użyje tej zgody do określenia Twojej lokalizacji.</string>
+     <string name="wifi_only_summary">Multimedia będą pobierane wyłącznie przez Wi-Fi.</string>
+     <string name="mobile_data_summary">Multimedia będą pobierane przez Wi-Fi i sieci komórkowe.</string>
+     <string name="mobile_data_and_roaming_summary">Multimedia będą pobierane przez Wi-Fi, sieci komórkowe i roamingowe.</string>
+@@ -139,7 +139,7 @@
+     <string name="network_buffer_extra_large_description">Maksymalny bufor przeznaczony dla połączeń wolnych lub satelitarnych</string>
+     <string name="media_service_unknown_page">Nieznana strona</string>
+     <string name="media_service_no_items">Nie znaleziono elementów</string>
+-    <string name="media_service_auth_expired">Otwórz aplikację na swoim telefonie, aby zalogować się do serwera Jellyfin.</string>
++    <string name="media_service_auth_expired">Otwórz aplikację na swoim telefonie, aby zalogować się do serwera Hearth.</string>
+     <string name="media_service_invalid_id">Nieprawidłowy identyfikator elementu</string>
+     <string name="media_service_car_section_favorites">Ulubione</string>
+     <string name="media_service_car_section_audiobooks">Audiobooki</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+index 4e42121c..d1dd23cc 100644
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -7,7 +7,7 @@
+     <string name="network_message">Gostaria de habilitar o download através de dados móveis ou roaming? Você estará suscetível à cobranças de sua operadora. Você pode alterar essa opção depois em configurações.</string>
+     <string name="network_title">Tipos de Rede Permitidos</string>
+     <string name="battery_optimizations_message">Por favor, desative as otimizações de bateria para possibilitar a reprodução de mídia com a tela desligada.</string>
+-    <string name="activity_name_settings">Configurações do Jellyfin</string>
++    <string name="activity_name_settings">Configurações do Hearth</string>
+     <string name="playback_info_and_x_more">…e %d mais</string>
+     <string name="playback_info_transcoding">Transcodificação: %b</string>
+     <string name="playback_info_play_method">Método de reprodução: %s</string>
+@@ -59,7 +59,7 @@
+     <string name="media_service_item_not_found">Não foi possível encontrar o item</string>
+     <string name="media_service_generic_error">Ocorreu um erro</string>
+     <string name="music_notification_channel_description">Usado para controles de reprodução de música</string>
+-    <string name="music_notification_channel">Jellyfin Player de Música</string>
++    <string name="music_notification_channel">Hearth Player de Música</string>
+     <string name="media_service_car_item_no_title">Sem título</string>
+     <string name="media_service_car_section_genres">Gêneros</string>
+     <string name="media_service_car_section_artists">Artistas</string>
+@@ -102,7 +102,7 @@
+     <string name="menu_item_hardware_decoding">Decodificação de Hardware</string>
+     <string name="button_use_different_server">Usar um servidor diferente</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Iniciar vídeos no modo paisagem na orientação paisagem</string>
+-    <string name="bluetooth_permission_message">Para detectar quando fones de ouvido sem fio ou alto-falantes forem desconectados, este aplicativo precisa de acesso ao Bluetooth. No Android, esta permissão está contida no acesso aos dispositivos próximos, e ao garantir acesso alerta que dispositivos Bluetooth podem ser utilizados para deduzir a localização atual. No entanto, o app Jellyfin nunca utilizará esta permissão para detectar sua localização.</string>
++    <string name="bluetooth_permission_message">Para detectar quando fones de ouvido sem fio ou alto-falantes forem desconectados, este aplicativo precisa de acesso ao Bluetooth. No Android, esta permissão está contida no acesso aos dispositivos próximos, e ao garantir acesso alerta que dispositivos Bluetooth podem ser utilizados para deduzir a localização atual. No entanto, o app Hearth nunca utilizará esta permissão para detectar sua localização.</string>
+     <string name="bluetooth_permission_title">Permitir acesso ao Bluetooth\?</string>
+     <string name="bluetooth_permission_continue">Continuar</string>
+     <string name="bluetooth_permission_granted">Permissão de acesso ao Bluetooth autorizada</string>
+@@ -131,7 +131,7 @@
+     <string name="special_episode">Especial</string>
+     <string name="media_service_unknown_page">Página desconhecida</string>
+     <string name="media_service_no_items">Nenhum item encontrado</string>
+-    <string name="media_service_auth_expired">Por favor, abra o aplicativo no seu celular para acessar o seu servidor do Jellyfin.</string>
++    <string name="media_service_auth_expired">Por favor, abra o aplicativo no seu celular para acessar o seu servidor do Hearth.</string>
+     <string name="media_service_invalid_id">ID do item inválido</string>
+     <string name="media_service_car_section_favorites">Favoritos</string>
+     <string name="media_service_car_section_audiobooks">Audiolivros</string>
+diff --git a/app/src/main/res/values-pt-rPT/strings.xml b/app/src/main/res/values-pt-rPT/strings.xml
+index a521bcb0..8a724f3c 100644
+--- a/app/src/main/res/values-pt-rPT/strings.xml
++++ b/app/src/main/res/values-pt-rPT/strings.xml
+@@ -17,7 +17,7 @@
+     <string name="pref_category_video_player">Reprodutor de vídeo</string>
+     <string name="pref_music_notification_always_dismissible_title">Notificação do reprodutor dispensável</string>
+     <string name="pref_category_music_player">Reprodutor de música</string>
+-    <string name="activity_name_settings">Definições Jellyfin</string>
++    <string name="activity_name_settings">Definições Hearth</string>
+     <string name="external_player_invalid_play_method">Método de reprodução inválido.</string>
+     <string name="playback_info_and_x_more">...e mais %d</string>
+     <string name="playback_info_audio_streams">Transmissões de áudio</string>
+@@ -45,7 +45,7 @@
+     <string name="external_player_invalid_player">Nenhum reprodutor externo válido selecionado. Monitorização de reprodução desativada.</string>
+     <string name="external_player_not_supported_yet">A monitorização da reprodução ainda não é suportada no reprodutor externo selecionado. Contacte os programadores para tentar adicionar suporte ao reprodutor.</string>
+     <string name="music_notification_channel_description">Utilizado para controlo da reprodução de música</string>
+-    <string name="music_notification_channel">Leitor de música Jellyfin</string>
++    <string name="music_notification_channel">Leitor de música Hearth</string>
+     <string name="media_service_car_item_no_title">Sem título</string>
+     <string name="media_service_car_section_genres">Géneros</string>
+     <string name="media_service_car_section_songs">Músicas</string>
+@@ -107,7 +107,7 @@
+     <string name="bluetooth_permission_granted">Permissão do Bluetooth foi autorizada</string>
+     <string name="bluetooth_permission_title">Permitir acesso Bluetooth\?</string>
+     <string name="bluetooth_permission_continue">Continuar</string>
+-    <string name="bluetooth_permission_message">Para detectar se os auscultadores ou colunas estão desconectados, a aplicação necessita de acesso ao Bluetooth. No android, esta permissão chama-se acesso a dispositivos nas redondezas, e avisa que dispositivos Bluetooth podem ser usados para uma localização mais precisa. No entanto, a aplicação Jellyfin nunca irá usar esta permissão para detectar a sua localização.</string>
++    <string name="bluetooth_permission_message">Para detectar se os auscultadores ou colunas estão desconectados, a aplicação necessita de acesso ao Bluetooth. No android, esta permissão chama-se acesso a dispositivos nas redondezas, e avisa que dispositivos Bluetooth podem ser usados para uma localização mais precisa. No entanto, a aplicação Hearth nunca irá usar esta permissão para detectar a sua localização.</string>
+     <string name="wifi_only_summary">Os conteúdos multimédia serão transferidos apenas por Wi-Fi.</string>
+     <string name="mobile_data_summary">Os conteúdos multimédia serão transferidos por Wi-Fi e dados móveis.</string>
+     <string name="mobile_data_and_roaming_summary">Os conteúdos multimédia serão transferidos por Wi-Fi, dados móveis e redes em roaming.</string>
+@@ -160,7 +160,7 @@
+         <item quantity="many">Remover transferências</item>
+         <item quantity="other">Remover transferências</item>
+     </plurals>
+-    <string name="media_service_auth_expired">Por favor abra a aplicação no seu telemóvel para iniciar sessão no seu servidor do Jellyfin.</string>
++    <string name="media_service_auth_expired">Por favor abra a aplicação no seu telemóvel para iniciar sessão no seu servidor do Hearth.</string>
+     <string name="pref_exoplayer_allow_horizontal_gesture_summary">Permitir controlo por gestos horizontais para navegar no vídeo</string>
+     <string name="pref_exoplayer_network_buffer">Tamanho do buffer de reprodução</string>
+ </resources>
+diff --git a/app/src/main/res/values-pt/strings.xml b/app/src/main/res/values-pt/strings.xml
+index ab399d5b..f398ddeb 100644
+--- a/app/src/main/res/values-pt/strings.xml
++++ b/app/src/main/res/values-pt/strings.xml
+@@ -38,7 +38,7 @@
+         <item quantity="other"/>
+     </plurals>
+     <string name="connection_error_unsupported_version_or_product">Versão ou produto não suportado</string>
+-    <string name="bluetooth_permission_message">Para detectar quando fones de ouvido ou alto-falantes sem fio estão desconectados, o aplicativo requer acesso Bluetooth. No Android, essa permissão é descrita como acesso a dispositivos próximos e avisa que dispositivos Bluetooth podem ser usados para inferir a localização atual. No entanto, o aplicativo Jellyfin nunca usará essa permissão para detectar sua localização.</string>
++    <string name="bluetooth_permission_message">Para detectar quando fones de ouvido ou alto-falantes sem fio estão desconectados, o aplicativo requer acesso Bluetooth. No Android, essa permissão é descrita como acesso a dispositivos próximos e avisa que dispositivos Bluetooth podem ser usados para inferir a localização atual. No entanto, o aplicativo Hearth nunca usará essa permissão para detectar sua localização.</string>
+     <string name="network_message">Deseja permitir que o download seja executado por dados móveis ou redes de roaming? Podem ser cobradas taxas da sua operadora. Você pode alterar essa opção posteriormente nas configurações.</string>
+     <string name="network_title">Tipos de rede permitidos</string>
+     <string name="battery_optimizations_message">Desative as otimizações de bateria para reprodução de mídia enquanto a tela estiver desligada.</string>
+@@ -55,7 +55,7 @@
+     <string name="wifi_only">Apenas WiFi</string>
+     <string name="mobile_data">Dados Moveis</string>
+     <string name="mobile_data_and_roaming">Dados Moveis e Roaming</string>
+-    <string name="music_notification_channel">Reprodutor de música Jellyfin</string>
++    <string name="music_notification_channel">Reprodutor de música Hearth</string>
+     <string name="wifi_only_summary">A mídia será baixada somente via WiFi.</string>
+     <string name="media_service_car_section_songs">Sons</string>
+     <string name="music_notification_channel_description">Usado para controles de reprodução de música</string>
+@@ -75,7 +75,7 @@
+     <string name="playback_info_and_x_more">…e mais %d</string>
+     <string name="menu_item_software_decoding">Decodificação por software</string>
+     <string name="skip_media_segment">Pular</string>
+-    <string name="activity_name_settings">Configurações do Jellyfin</string>
++    <string name="activity_name_settings">Configurações do Hearth</string>
+     <string name="mobile_data_summary">A mídia será baixada via WiFi e redes móveis.</string>
+     <string name="playback_info_play_method">Método de reprodução: %s</string>
+     <string name="menu_item_none">Nenhum</string>
+diff --git a/app/src/main/res/values-ro/strings.xml b/app/src/main/res/values-ro/strings.xml
+index e2a4dd89..ea470f82 100644
+--- a/app/src/main/res/values-ro/strings.xml
++++ b/app/src/main/res/values-ro/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Player video</string>
+     <string name="pref_music_notification_always_dismissible_title">Respinge notificarea jucătorului</string>
+     <string name="pref_category_music_player">Redare muzică</string>
+-    <string name="activity_name_settings">Setări Jellyfin</string>
++    <string name="activity_name_settings">Setări Hearth</string>
+     <string name="playback_info_and_x_more">...și %d mai mult</string>
+     <string name="playback_info_audio_streams">Emitetrea audio</string>
+     <string name="playback_info_video_streams">Emiterea video</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_app">Aplicație player externă</string>
+     <string name="pref_exoplayer_allow_brightness_volume_gesture">Gesturi de luminozitate și volum</string>
+     <string name="music_notification_channel_description">Folosit pentru comenzile de redare a muzicii</string>
+-    <string name="music_notification_channel">Jellyfin Music Player</string>
++    <string name="music_notification_channel">Hearth Music Player</string>
+     <string name="media_service_car_item_no_title">Fără titlu</string>
+     <string name="media_service_car_section_genres">Genuri</string>
+     <string name="media_service_car_section_songs">Melodii</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_exoplayer_direct_play_ass_summary">Previne transcodare și afișează subtitrările doar cu styling de bază. Styling-ul avansat de subtitrări nu va fi valabil dacă această opțiune este pornită.</string>
+     <string name="button_use_different_server">Folosiți un alt server</string>
+     <string name="menu_item_software_decoding">Decodare Software</string>
+-    <string name="bluetooth_permission_message">Pentru a detecta când căștile sau difuzoarele fără fir sunt deconectate, aplicația necesită acces la Bluetooth. Pe Android, această permisiune este descrisă ca acces la dispozitivele din apropiere și avertizează că dispozitivele Bluetooth pot fi folosite pentru a deduce locația curentă. Cu toate acestea, aplicația Jellyfin nu va folosi niciodată această permisiune pentru a vă detecta locația.</string>
++    <string name="bluetooth_permission_message">Pentru a detecta când căștile sau difuzoarele fără fir sunt deconectate, aplicația necesită acces la Bluetooth. Pe Android, această permisiune este descrisă ca acces la dispozitivele din apropiere și avertizează că dispozitivele Bluetooth pot fi folosite pentru a deduce locația curentă. Cu toate acestea, aplicația Hearth nu va folosi niciodată această permisiune pentru a vă detecta locația.</string>
+     <string name="bluetooth_permission_title">Permiteți accesul la Bluetooth\?</string>
+     <string name="bluetooth_permission_continue">Continua</string>
+     <string name="bluetooth_permission_granted">Permisiunea Bluetooth a fost acordată</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Special</string>
+     <string name="media_service_unknown_page">Pagină necunoscută</string>
+     <string name="media_service_no_items">Niciun obiect găsit</string>
+-    <string name="media_service_auth_expired">Te rog deschide aplicația pe telefon pentru a te conecta la server-ul tău Jellyfin.</string>
++    <string name="media_service_auth_expired">Te rog deschide aplicația pe telefon pentru a te conecta la server-ul tău Hearth.</string>
+     <string name="media_service_invalid_id">ID obiect invalid</string>
+     <string name="media_service_car_section_favorites">Favorite</string>
+     <string name="media_service_car_section_audiobooks">Cărți audio</string>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 30adca43..3657fa1d 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -10,7 +10,7 @@
+     <string name="connect_to_server_title">Соединение с сервером</string>
+     <string name="pref_category_video_player">Видео проигрыватель</string>
+     <string name="pref_category_music_player">Музыкальный проигрыватель</string>
+-    <string name="activity_name_settings">Параметры Jellyfin</string>
++    <string name="activity_name_settings">Параметры Hearth</string>
+     <string name="menu_item_none">Ничего</string>
+     <string name="connect_button_text">Соединение</string>
+     <string name="host_input_hint">Узел</string>
+@@ -55,7 +55,7 @@
+     <string name="external_player_mpv_description">Простой, компактный и удобный бесплатный видео проигрыватель. Поддерживает разнообразные форматы медиафайлов.</string>
+     <string name="external_player_mpv">MPV-плейер</string>
+     <string name="external_player_app">Приложение внешнего проигрывателя</string>
+-    <string name="music_notification_channel">Проигрыватель музыки Jellyfin</string>
++    <string name="music_notification_channel">Проигрыватель музыки Hearth</string>
+     <string name="music_notification_channel_description">Используется для управления воспроизведением музыки</string>
+     <string name="media_service_car_item_no_title">Без названия</string>
+     <string name="media_service_car_section_genres">Жанры</string>
+@@ -108,7 +108,7 @@
+     <string name="bluetooth_permission_continue">Продолжить</string>
+     <string name="bluetooth_permission_granted">Доступ к Bluetooth разрешён</string>
+     <string name="bluetooth_permission_title">Разрешить доступ к Bluetooth\?</string>
+-    <string name="bluetooth_permission_message">Чтобы определить, что беспроводное аудио устройство отключилось, приложению нужен доступ к Bluetooth. На Android права доступа объясняются доступом к близлежащим устройствам, и предупреждают Вас о том, что устройства могут пытаться узнать Ваше местоположение. Однако Jellyfin не использует эти права для доступа к Вашему местоположению.</string>
++    <string name="bluetooth_permission_message">Чтобы определить, что беспроводное аудио устройство отключилось, приложению нужен доступ к Bluetooth. На Android права доступа объясняются доступом к близлежащим устройствам, и предупреждают Вас о том, что устройства могут пытаться узнать Ваше местоположение. Однако Hearth не использует эти права для доступа к Вашему местоположению.</string>
+     <string name="wifi_only_summary">Медиа будут загружаться только через Wi-Fi.</string>
+     <string name="mobile_data_summary">Медиа будут загружаться через Wi-Fi и мобильные сети.</string>
+     <string name="mobile_data_and_roaming_summary">Медиафайлы будут загружаться через Wi-Fi, мобильные сети и в роуминге.</string>
+@@ -141,7 +141,7 @@
+     <string name="network_buffer_extra_large_description">Самый большой буфер, предназначен для медленных/нестабильных соединений</string>
+     <string name="media_service_unknown_page">Неизвестная страница</string>
+     <string name="media_service_no_items">Элементы не найдены</string>
+-    <string name="media_service_auth_expired">Пожалуйста, откройте приложение на своём телефоне, чтобы войти в ваш сервер Jellyfin.</string>
++    <string name="media_service_auth_expired">Пожалуйста, откройте приложение на своём телефоне, чтобы войти в ваш сервер Hearth.</string>
+     <string name="media_service_invalid_id">Неверный идентификатор элемента</string>
+     <string name="media_service_car_section_audiobooks">Аудиокниги</string>
+     <string name="media_service_car_section_favorites">Избранное</string>
+diff --git a/app/src/main/res/values-sk/strings.xml b/app/src/main/res/values-sk/strings.xml
+index 7f6fddac..65c9037b 100644
+--- a/app/src/main/res/values-sk/strings.xml
++++ b/app/src/main/res/values-sk/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Prehrávač videa</string>
+     <string name="pref_music_notification_always_dismissible_title">Umožniť odstránenie upozornení prehrávača</string>
+     <string name="pref_category_music_player">Prehrávač hudby</string>
+-    <string name="activity_name_settings">Nastavenia Jellyfinu</string>
++    <string name="activity_name_settings">Nastavenia Hearthu</string>
+     <string name="menu_item_none">Žiadne</string>
+     <string name="playback_info_and_x_more">…a %d ďalších</string>
+     <string name="playback_info_audio_streams">Zvukové streamy</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_invalid_player">Nebol vybraný platný externý prehrávač. Sledovanie pozície prehrávania bolo zakázané.</string>
+     <string name="external_player_not_supported_yet">Sledovanie pozície prehrávania v externom prehrávači nie je podporované. Kontaktujte vývojárov a požiadajte ich, aby podporu pridali.</string>
+     <string name="music_notification_channel_description">Používa sa pre ovládanie prehrávania hudby</string>
+-    <string name="music_notification_channel">Prehrávač hudby Jellyfin</string>
++    <string name="music_notification_channel">Prehrávač hudby Hearth</string>
+     <string name="media_service_car_item_no_title">Bez názvu</string>
+     <string name="media_service_car_section_genres">Žánre</string>
+     <string name="media_service_car_section_songs">Skladby</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_subtitle_style_summary">Štýl titulkov môžete zmeniť v nastaveniach systému Android</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Spustiť horizontálne videá v v orientácii na šírku</string>
+     <string name="button_use_different_server">Použiť iný server</string>
+-    <string name="bluetooth_permission_message">Na detekovanie odpojenia bezdrôtových slúchadiel alebo reproduktorov vyžaduje aplikácia prístup cez Bluetooth. V systéme Android je toto povolenie opísané ako prístup k blízkym zariadeniam a upozorňuje, že zariadenia Bluetooth môžu byť použité na zistenie aktuálnej polohy. Aplikácia Jellyfin však toto povolenie nikdy nepoužije na zistenie vašej polohy.</string>
++    <string name="bluetooth_permission_message">Na detekovanie odpojenia bezdrôtových slúchadiel alebo reproduktorov vyžaduje aplikácia prístup cez Bluetooth. V systéme Android je toto povolenie opísané ako prístup k blízkym zariadeniam a upozorňuje, že zariadenia Bluetooth môžu byť použité na zistenie aktuálnej polohy. Aplikácia Hearth však toto povolenie nikdy nepoužije na zistenie vašej polohy.</string>
+     <string name="bluetooth_permission_continue">Pokračovať</string>
+     <string name="bluetooth_permission_title">Povoliť prístup cez Bluetooth\?</string>
+     <string name="bluetooth_permission_granted">Povolenie pre Bluetooth bolo udelené</string>
+@@ -133,7 +133,7 @@
+     <string name="special_episode">Špeciál</string>
+     <string name="media_service_unknown_page">Neznáma stránka</string>
+     <string name="media_service_no_items">Nenašli sa žiadne položky</string>
+-    <string name="media_service_auth_expired">Prosím otvorte aplikáciu na svojom mobilnom zariadení pre prihlásenie do svojho Jellyfin serveru.</string>
++    <string name="media_service_auth_expired">Prosím otvorte aplikáciu na svojom mobilnom zariadení pre prihlásenie do svojho Hearth serveru.</string>
+     <string name="media_service_invalid_id">Nesprávny identifikátor predmetu</string>
+     <string name="media_service_car_section_favorites">Obľúbené</string>
+     <string name="media_service_car_section_audiobooks">Audioknihy</string>
+diff --git a/app/src/main/res/values-sl/strings.xml b/app/src/main/res/values-sl/strings.xml
+index 5c547f71..9d9e1ab1 100644
+--- a/app/src/main/res/values-sl/strings.xml
++++ b/app/src/main/res/values-sl/strings.xml
+@@ -13,7 +13,7 @@
+     <string name="pref_category_video_player">Video predvajalnik</string>
+     <string name="pref_music_notification_always_dismissible_title">Skrivanje obvestila predvajalnika</string>
+     <string name="pref_category_music_player">Predvajalnik glasbe</string>
+-    <string name="activity_name_settings">Nastavitve Jellyfin</string>
++    <string name="activity_name_settings">Nastavitve Hearth</string>
+     <string name="menu_item_none">Nič</string>
+     <string name="playback_info_transcoding">Prekodiranje: %b</string>
+     <string name="playback_info_play_method">Način predvajanja: %s</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">Predvajalnik MPV</string>
+     <string name="external_player_app">Aplikacija zunanjega predvajalnika</string>
+     <string name="music_notification_channel_description">Namenjeno nadzoru predvajanja glasbe</string>
+-    <string name="music_notification_channel">Predvajalnik glasbe Jellyfin</string>
++    <string name="music_notification_channel">Predvajalnik glasbe Hearth</string>
+     <string name="media_service_car_item_no_title">Brez naslova</string>
+     <string name="media_service_car_section_genres">Zvrsti</string>
+     <string name="media_service_car_section_songs">Pesmi</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_continue">Nadaljuj</string>
+     <string name="bluetooth_permission_granted">Dovoljenje Bluetooth je bilo odobreno</string>
+     <string name="pref_exoplayer_direct_play_ass">Dovoli SSA/ASS podnapise v neposrednem predvajanju</string>
+-    <string name="bluetooth_permission_message">Aplikacija potrebuje dostop do Bluetooth za zaznavanje prekinjene povezave z brezžičnimi slušalkami ali zvočniki. Na sistemih Android je to dovoljenje opisano kot dostop do naprav v bližini in opozarja, da lahko to omogoči zaznavanje trenutne lokacije. Aplikacija Jellyfin ne bo nikoli uporabila tega dovoljenja za zaznavanje vaše lokacije.</string>
++    <string name="bluetooth_permission_message">Aplikacija potrebuje dostop do Bluetooth za zaznavanje prekinjene povezave z brezžičnimi slušalkami ali zvočniki. Na sistemih Android je to dovoljenje opisano kot dostop do naprav v bližini in opozarja, da lahko to omogoči zaznavanje trenutne lokacije. Aplikacija Hearth ne bo nikoli uporabila tega dovoljenja za zaznavanje vaše lokacije.</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Začni predvajanje ležečih videov v ležečem načinu</string>
+     <string name="pref_exoplayer_direct_play_ass_summary">Prepreči prekodiranje in prikaže podnapise z osnovnimi slogi. Napredno oblikovanje podnapisov ne bo na voljo.</string>
+     <string name="wifi_only_summary">Mediji bodo preneseni samo prek WiFi.</string>
+diff --git a/app/src/main/res/values-sq/strings.xml b/app/src/main/res/values-sq/strings.xml
+index e2f8be02..3d92c1fd 100644
+--- a/app/src/main/res/values-sq/strings.xml
++++ b/app/src/main/res/values-sq/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+     <string name="pref_category_music_player">Luajtësi i Muzikës</string>
+-    <string name="activity_name_settings">Cilësimet e Jellyfin</string>
++    <string name="activity_name_settings">Cilësimet e Hearth</string>
+     <string name="external_player_unknown_error">Një gabim i panjohur në player-in e jashtëm. Gjurmimi i luajtjes është çaktivizuar.</string>
+     <string name="external_player_invalid_player">Nuk është zgjedhur asnjë player i jashtëm. Gjurmimi i luajtjes është çaktivizuar.</string>
+     <string name="external_player_not_supported_yet">Gjurmimi i luajtjes nuk suportohet ende për player-in e jashtëm të zgjedhur. Kontaktoni zhvilluesit që të përpiqen ta suportojnë atë.</string>
+@@ -65,7 +65,7 @@
+     <string name="player_error_network_failure">Nuk mund të ngarkohen informacionet e medias nga serveri</string>
+     <string name="player_error_invalid_play_options">Nuk mund të zgjidhen informacionet e luajtjes</string>
+     <string name="music_notification_channel_description">Përdoret për kontollimin e lujtjes së muzikës</string>
+-    <string name="music_notification_channel">Luajtësi i muzikës Jellyfin</string>
++    <string name="music_notification_channel">Luajtësi i muzikës Hearth</string>
+     <string name="media_service_car_item_no_title">Pa titull</string>
+     <string name="media_service_car_section_genres">Zhanret</string>
+     <string name="media_service_car_section_songs">Këngët</string>
+@@ -109,5 +109,5 @@
+     <string name="pref_exoplayer_direct_play_ass_summary">Parandalo transkodimin dhe shfaq titrat vetëm me stilim bazë. Stilimi i avancuar i titrave nuk do të jetë i disponueshëm nëse kjo veçori është e aktivizuar.</string>
+     <string name="pref_subtitle_style_summary">Mund ta ndryshosh stilin e titrave në cilësimet e Android-it</string>
+     <string name="pref_subtitle_style">Përshtat stilin e titrave</string>
+-    <string name="bluetooth_permission_message">Për të gjetur kur shkëputen kufjet ose altoparlantët wireless, aplikacioni kërkon akses në Bluetooth. Në Android, kjo leje përshkruhet si akses në pajisjet afër dhe paralajmëron se pajisjet Bluetooth mund të përdoren për të përcaktuar vendndodhjen aktuale. Megjithatë, aplikacioni Jellyfin nuk do ta përdorë kurrë këtë leje për të zbuluar vendndodhjen tënde.</string>
++    <string name="bluetooth_permission_message">Për të gjetur kur shkëputen kufjet ose altoparlantët wireless, aplikacioni kërkon akses në Bluetooth. Në Android, kjo leje përshkruhet si akses në pajisjet afër dhe paralajmëron se pajisjet Bluetooth mund të përdoren për të përcaktuar vendndodhjen aktuale. Megjithatë, aplikacioni Hearth nuk do ta përdorë kurrë këtë leje për të zbuluar vendndodhjen tënde.</string>
+ </resources>
+diff --git a/app/src/main/res/values-sr/strings.xml b/app/src/main/res/values-sr/strings.xml
+index 4af4364a..3e46dc10 100644
+--- a/app/src/main/res/values-sr/strings.xml
++++ b/app/src/main/res/values-sr/strings.xml
+@@ -21,7 +21,7 @@
+     <string name="dialog_web_view_not_supported_message">Веб-Приказ није подржан на овом уређају.
+ \nИнсталирајте подржну имплементацију Веб-Приказа или се пребаците на подржан уређај.</string>
+     <string name="dialog_web_view_not_supported">WebView није подржан</string>
+-    <string name="music_notification_channel">Jellyfin плејер за музику</string>
++    <string name="music_notification_channel">Hearth плејер за музику</string>
+     <string name="media_service_car_item_no_title">Без наслова</string>
+     <string name="media_service_car_section_genres">Жанрови</string>
+     <string name="media_service_car_section_songs">Песме</string>
+@@ -47,7 +47,7 @@
+     <string name="bluetooth_permission_continue">Настави</string>
+     <string name="bluetooth_permission_granted">Приступ блутуту је дозвољен</string>
+     <string name="menu_item_software_decoding">Софтверско декодирање</string>
+-    <string name="bluetooth_permission_message">Апликацији је потребан приступ блутуту да би могао да примети прекид везе са бежичним слушалицама или звучницима. На Андроиду, дозвола је описана као приступ оближњим уређајима и објашњава да приступ блутут уређајима може да открије и тренутну локацију уређаја. Међутим, Jellyfin никад неће користити блутут да би сазнао вашу локацију.</string>
++    <string name="bluetooth_permission_message">Апликацији је потребан приступ блутуту да би могао да примети прекид везе са бежичним слушалицама или звучницима. На Андроиду, дозвола је описана као приступ оближњим уређајима и објашњава да приступ блутут уређајима може да открије и тренутну локацију уређаја. Међутим, Hearth никад неће користити блутут да би сазнао вашу локацију.</string>
+     <string name="playback_info_stream_unknown_title">Непознат назив</string>
+     <string name="menu_item_auto">Аутоматски</string>
+     <string name="pref_video_player_type_title">Врста видео плејера</string>
+@@ -102,7 +102,7 @@
+     <string name="playback_info_and_x_more">...и још %d</string>
+     <string name="menu_item_none">Ниједан</string>
+     <string name="external_player_invalid_play_method">Неисправан метод репродукције.</string>
+-    <string name="activity_name_settings">Jellyfin подешавања</string>
++    <string name="activity_name_settings">Hearth подешавања</string>
+     <string name="pref_category_music_player">Музички плејер</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">Обавештење се може одбацити само кад је репродукција паузирана</string>
+     <string name="pref_category_video_player">Видео плејер</string>
+@@ -134,7 +134,7 @@
+     <string name="download_incomplete">Недовршено преузимање</string>
+     <string name="media_service_unknown_page">Непозната страница</string>
+     <string name="media_service_no_items">Нема пронађених ставки</string>
+-    <string name="media_service_auth_expired">Отворите апликацију на свом телефону и пријавите се на Jellyfin сервер.</string>
++    <string name="media_service_auth_expired">Отворите апликацију на свом телефону и пријавите се на Hearth сервер.</string>
+     <string name="media_service_invalid_id">Неисправан идентификатор ставке</string>
+     <string name="media_service_car_section_favorites">Омиљено</string>
+     <string name="media_service_car_section_audiobooks">Аудио књиге</string>
+diff --git a/app/src/main/res/values-sv/strings.xml b/app/src/main/res/values-sv/strings.xml
+index 160c979e..47a30098 100644
+--- a/app/src/main/res/values-sv/strings.xml
++++ b/app/src/main/res/values-sv/strings.xml
+@@ -5,7 +5,7 @@
+     <string name="video_player_web">Webbspelare</string>
+     <string name="pref_category_video_player">Videospelare</string>
+     <string name="pref_category_music_player">Musikspelare</string>
+-    <string name="activity_name_settings">Jellyfin-inställningar</string>
++    <string name="activity_name_settings">Hearth-inställningar</string>
+     <string name="playback_info_audio_streams">Ljudströmmar</string>
+     <string name="playback_info_video_streams">Videoströmmar</string>
+     <string name="playback_info_transcoding">Omkodning: %b</string>
+@@ -55,7 +55,7 @@
+     <string name="external_player_mpv_description">En enkel, liten, lättviktig och fri (som i frihet) videospelare. Den stödjer en uppsjö av olika media-format.</string>
+     <string name="external_player_mpv">MPV-spelare</string>
+     <string name="external_player_app">Extern uppspelningsapp</string>
+-    <string name="music_notification_channel">Jellyfin musikspelare</string>
++    <string name="music_notification_channel">Hearth musikspelare</string>
+     <string name="media_service_car_item_no_title">Titel saknas</string>
+     <string name="media_service_car_section_genres">Genrer</string>
+     <string name="media_service_car_section_songs">Låtar</string>
+@@ -104,7 +104,7 @@
+     <string name="menu_item_software_decoding">Mjukvaruavkodning</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Starta videor i landskapsformat i landskapsläge</string>
+     <string name="bluetooth_permission_title">Tillåt Bluetooth anslutning\?</string>
+-    <string name="bluetooth_permission_message">För att göra det möjligt att upptäcka om hörlurar eller högtalare är anslutna behövs tillgång till Bluetooth. På Android ingår det i platsåtkomst och varnar för att Bluetoothenheter kan användas för att ta reda på användarens plats. Jellyfin-appen kommer aldrig att använda det för att ta reda på din plats.</string>
++    <string name="bluetooth_permission_message">För att göra det möjligt att upptäcka om hörlurar eller högtalare är anslutna behövs tillgång till Bluetooth. På Android ingår det i platsåtkomst och varnar för att Bluetoothenheter kan användas för att ta reda på användarens plats. Hearth-appen kommer aldrig att använda det för att ta reda på din plats.</string>
+     <string name="bluetooth_permission_continue">Fortsätt</string>
+     <string name="bluetooth_permission_granted">Åtkomst till Bluetooth tillåten</string>
+     <string name="wifi_only_summary">Endast WiFi-anslutning kommer att användas vid nedladdning.</string>
+@@ -132,7 +132,7 @@
+     <string name="special_episode">Special</string>
+     <string name="media_service_unknown_page">Okänd sida</string>
+     <string name="media_service_no_items">Inget objekt hittat</string>
+-    <string name="media_service_auth_expired">Öppna appen på din telefon för att logga in på din Jellyfinserver.</string>
++    <string name="media_service_auth_expired">Öppna appen på din telefon för att logga in på din Hearthserver.</string>
+     <string name="media_service_invalid_id">Ogiltigt objekt-ID</string>
+     <string name="media_service_car_section_favorites">Favoriter</string>
+     <string name="media_service_car_section_audiobooks">Ljudböcker</string>
+diff --git a/app/src/main/res/values-ta/strings.xml b/app/src/main/res/values-ta/strings.xml
+index baf293c3..04a71a44 100644
+--- a/app/src/main/res/values-ta/strings.xml
++++ b/app/src/main/res/values-ta/strings.xml
+@@ -104,7 +104,7 @@
+     <string name="menu_item_software_decoding">மென்பொருள் டிகோடிங்</string>
+     <string name="pref_exoplayer_direct_play_ass">நேரடி இயக்கத்தில் SSA/ASS வசனங்களை அனுமதிக்கவும்</string>
+     <string name="bluetooth_permission_title">புளூடூத் அணுகலை அனுமதிக்கவா\?</string>
+-    <string name="bluetooth_permission_message">வயர்லெஸ் ஹெட்ஃபோன்கள் அல்லது ஸ்பீக்கர்கள் எப்போது துண்டிக்கப்படுகின்றன என்பதைக் கண்டறிய, பயன்பாட்டிற்கு புளூடூத் அணுகல் தேவை. Android இல், இந்த அனுமதி அருகிலுள்ள சாதனங்களுக்கான அணுகலாக விவரிக்கப்படுகிறது, மேலும் தற்போதைய இருப்பிடத்தை ஊகிக்க புளூடூத் சாதனங்களைப் பயன்படுத்தலாம் என்று எச்சரிக்கிறது. இருப்பினும், உங்கள் இருப்பிடத்தைக் கண்டறிய Jellyfin ஆப்ஸ் இந்த அனுமதியைப் பயன்படுத்தாது.</string>
++    <string name="bluetooth_permission_message">வயர்லெஸ் ஹெட்ஃபோன்கள் அல்லது ஸ்பீக்கர்கள் எப்போது துண்டிக்கப்படுகின்றன என்பதைக் கண்டறிய, பயன்பாட்டிற்கு புளூடூத் அணுகல் தேவை. Android இல், இந்த அனுமதி அருகிலுள்ள சாதனங்களுக்கான அணுகலாக விவரிக்கப்படுகிறது, மேலும் தற்போதைய இருப்பிடத்தை ஊகிக்க புளூடூத் சாதனங்களைப் பயன்படுத்தலாம் என்று எச்சரிக்கிறது. இருப்பினும், உங்கள் இருப்பிடத்தைக் கண்டறிய Hearth ஆப்ஸ் இந்த அனுமதியைப் பயன்படுத்தாது.</string>
+     <string name="bluetooth_permission_continue">தொடரவும்</string>
+     <string name="bluetooth_permission_granted">புளூடூத் அனுமதி வழங்கப்பட்டது</string>
+     <string name="mobile_data_and_roaming_summary">வைஃபை, மொபைல் மற்றும் ரோமிங் நெட்வொர்க்குகள் மூலம் மீடியா பதிவிறக்கப்படும்.</string>
+diff --git a/app/src/main/res/values-te/strings.xml b/app/src/main/res/values-te/strings.xml
+index 37d07a61..0d2ec04a 100644
+--- a/app/src/main/res/values-te/strings.xml
++++ b/app/src/main/res/values-te/strings.xml
+@@ -50,7 +50,7 @@
+     <string name="media_service_car_section_artists">కళాకారులు</string>
+     <string name="media_service_car_section_songs">పాటలు</string>
+     <string name="media_service_car_section_genres">శైలులు</string>
+-    <string name="music_notification_channel">Jellyfin మ్యూజిక్ ప్లేయర్</string>
++    <string name="music_notification_channel">Hearth మ్యూజిక్ ప్లేయర్</string>
+     <string name="music_notification_channel_description">సంగీత ప్లేబ్యాక్ నియంత్రణల కోసం ఉపయోగించబడుతుంది</string>
+     <string name="notification_action_rewind">రివైండ్ చేయండి</string>
+     <string name="notification_action_play">play చేయండి</string>
+@@ -70,7 +70,7 @@
+     <string name="external_player_not_supported_yet">ఎంచుకున్న బాహ్య ప్లేయర్‌లో ప్లేబ్యాక్ ట్రాకింగ్‌కు ఇంకా మద్దతు లేదు. దీనికి మద్దతును జోడించడానికి ప్రయత్నించడానికి డెవలపర్‌లను సంప్రదించండి.</string>
+     <string name="external_player_invalid_player">చెల్లుబాటు అయ్యే బాహ్య ప్లేయర్ ఎంచుకోబడలేదు. ప్లేబ్యాక్ ట్రాకింగ్ నిలిపివేయబడింది.</string>
+     <string name="external_player_unknown_error">బాహ్య ప్లేయర్‌లో తెలియని లోపం. ప్లేబ్యాక్ ట్రాకింగ్ నిలిపివేయబడింది.</string>
+-    <string name="activity_name_settings">Jellyfin సెట్టింగులు</string>
++    <string name="activity_name_settings">Hearth సెట్టింగులు</string>
+     <string name="pref_music_notification_always_dismissible_title">విస్మరించదగిన ప్లేయర్ నోటిఫికేషన్</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">ప్లేబ్యాక్ పాజ్ చేయబడినప్పుడు మాత్రమే నోటిఫికేషన్ తీసివేయబడుతుంది</string>
+     <string name="pref_music_notification_always_dismissible_summary_on">మీడియాను ప్లే చేస్తున్నప్పుడు కూడా నోటిఫికేషన్ ఎల్లప్పుడూ తీసివేయబడవచ్చు</string>
+diff --git a/app/src/main/res/values-th/strings.xml b/app/src/main/res/values-th/strings.xml
+index 3ed459af..4fd4bbe9 100644
+--- a/app/src/main/res/values-th/strings.xml
++++ b/app/src/main/res/values-th/strings.xml
+@@ -4,7 +4,7 @@
+     <string name="pref_category_video_player">เครื่องเล่นวีดีโอ</string>
+     <string name="pref_music_notification_always_dismissible_title">ทำให้การแจ้งเตือนเครื่องเล่นเพลงปิดได้เสมอ</string>
+     <string name="pref_category_music_player">เครื่องเล่นเพลง</string>
+-    <string name="activity_name_settings">การตั้งค่า Jellyfin</string>
++    <string name="activity_name_settings">การตั้งค่า Hearth</string>
+     <string name="playback_info_and_x_more">…และ %d อีก</string>
+     <string name="playback_info_audio_streams">สตรีมเสียง</string>
+     <string name="playback_info_video_streams">สตรีมวิดีโอ</string>
+@@ -56,7 +56,7 @@
+     <string name="video_player_web">เครื่องเล่นบนเว็บ</string>
+     <string name="pref_exoplayer_allow_brightness_volume_gesture">อนุญาตท่าทางปรับแสงสว่างและเสียงในเครื่องเล่นในตัว</string>
+     <string name="music_notification_channel_description">ใช้สำหรับควบคุมการเล่นเพลง</string>
+-    <string name="music_notification_channel">เครื่องเล่นเพลง Jellyfin</string>
++    <string name="music_notification_channel">เครื่องเล่นเพลง Hearth</string>
+     <string name="media_service_car_item_no_title">ไม่มีชื่อ</string>
+     <string name="media_service_car_section_genres">ประเภท</string>
+     <string name="media_service_car_section_songs">เพลง</string>
+diff --git a/app/src/main/res/values-tl/strings.xml b/app/src/main/res/values-tl/strings.xml
+index ca2b61fa..4b95f8e5 100644
+--- a/app/src/main/res/values-tl/strings.xml
++++ b/app/src/main/res/values-tl/strings.xml
+@@ -15,10 +15,10 @@
+     <string name="media_service_car_section_songs">Mga Kanta</string>
+     <string name="media_service_car_section_genres">Mga Genre</string>
+     <string name="media_service_car_item_no_title">Walang Pamagat</string>
+-    <string name="music_notification_channel">Player pangkanta ng Jellyfin</string>
++    <string name="music_notification_channel">Player pangkanta ng Hearth</string>
+     <string name="dialog_web_view_not_supported">Hindi man supportado ng WebView</string>
+     <string name="button_use_different_server">Gumamit na iba na Server</string>
+-    <string name="bluetooth_permission_message">para ma detect kapag nag disconnect ang headphones or speakers, kailangang nang app yung Bluetooth access. kapag nasa android, yung bluetooth access naglalagay nang babala na may access sa iba na mnga devices, at baka makita yung lugar mo depende sa device. pero ang Jellyfin hindi man mag gagamit or magtanong nang lugar mo.</string>
++    <string name="bluetooth_permission_message">para ma detect kapag nag disconnect ang headphones or speakers, kailangang nang app yung Bluetooth access. kapag nasa android, yung bluetooth access naglalagay nang babala na may access sa iba na mnga devices, at baka makita yung lugar mo depende sa device. pero ang Hearth hindi man mag gagamit or magtanong nang lugar mo.</string>
+     <string name="toast_reopen_after_change">Ipa bukas ulit ang app pagkatapos na merong bago na pinalit</string>
+     <string name="host_input_hint">Host</string>
+     <string name="connection_error_cannot_connect">Hindi man maka connectado.
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index f0de004b..6c5d421a 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -57,7 +57,7 @@
+     <string name="pref_video_player_type_title">Video oynatıcı türü</string>
+     <string name="pref_category_video_player">Video oynatıcı</string>
+     <string name="pref_category_music_player">Müzik çalar</string>
+-    <string name="activity_name_settings">Jellyfin Ayarları</string>
++    <string name="activity_name_settings">Hearth Ayarları</string>
+     <string name="external_player_invalid_play_method">Geçersiz oynatma yöntemi.</string>
+     <string name="playback_info_audio_streams">Ses akışları</string>
+     <string name="playback_info_video_streams">Video akışları</string>
+@@ -72,7 +72,7 @@
+     <string name="notification_action_play">Oynat</string>
+     <string name="notification_action_rewind">Geri sar</string>
+     <string name="notification_action_previous">Önceki</string>
+-    <string name="music_notification_channel">Jellyfin Müzik Çalar</string>
++    <string name="music_notification_channel">Hearth Müzik Çalar</string>
+     <string name="media_service_car_item_no_title">Başlık yok</string>
+     <string name="media_service_car_section_genres">Türler</string>
+     <string name="media_service_car_section_songs">Şarkılar</string>
+@@ -104,7 +104,7 @@
+     <string name="pref_subtitle_style">Altyazı biçimini özelleştir</string>
+     <string name="pref_subtitle_style_summary">Altyazı stilini Android ayarlarından değiştirebilirsiniz</string>
+     <string name="bluetooth_permission_title">Bluetooth erişimine izin verilsin mi\?</string>
+-    <string name="bluetooth_permission_message">Kablosuz kulaklıkların veya hoparlörlerin bağlantısının kesildiğini tespit etmek için uygulama Bluetooth erişimine ihtiyaç duyuyor. Android\'de bu izin, yakındaki cihazlara erişim olarak tanımlanır ve Bluetooth cihazlarının mevcut konumunu tespit etmek için kullanılabileceği konusunda uyarır. Ancak Jellyfin uygulaması konumunuzu tespit etmek için bu izni asla kullanmayacaktır.</string>
++    <string name="bluetooth_permission_message">Kablosuz kulaklıkların veya hoparlörlerin bağlantısının kesildiğini tespit etmek için uygulama Bluetooth erişimine ihtiyaç duyuyor. Android\'de bu izin, yakındaki cihazlara erişim olarak tanımlanır ve Bluetooth cihazlarının mevcut konumunu tespit etmek için kullanılabileceği konusunda uyarır. Ancak Hearth uygulaması konumunuzu tespit etmek için bu izni asla kullanmayacaktır.</string>
+     <string name="bluetooth_permission_continue">Devam et</string>
+     <string name="bluetooth_permission_granted">Bluetooth izni verildi</string>
+     <string name="wifi_only_summary">Medya yalnızca kablosuz bağlantı üzerinden indirilecektir.</string>
+@@ -132,7 +132,7 @@
+     <string name="special_episode">Özel</string>
+     <string name="media_service_unknown_page">Bilinmeyen sayfa</string>
+     <string name="media_service_no_items">Hiçbir öge bulunamadı</string>
+-    <string name="media_service_auth_expired">Jellyfin sunucunuza giriş yapmak için lütfen telefonunuzdaki uygulamayı açın.</string>
++    <string name="media_service_auth_expired">Hearth sunucunuza giriş yapmak için lütfen telefonunuzdaki uygulamayı açın.</string>
+     <string name="media_service_invalid_id">Geçersiz öge kimliği</string>
+     <string name="media_service_car_section_favorites">Favoriler</string>
+     <string name="pref_exoplayer_network_buffer">Oynatma arabellek boyutu</string>
+diff --git a/app/src/main/res/values-uk/strings.xml b/app/src/main/res/values-uk/strings.xml
+index ad428e66..60cf03e9 100644
+--- a/app/src/main/res/values-uk/strings.xml
++++ b/app/src/main/res/values-uk/strings.xml
+@@ -18,7 +18,7 @@
+     <string name="notification_action_pause">Пауза</string>
+     <string name="notification_action_play">Відтворити</string>
+     <string name="notification_action_previous">Попередній</string>
+-    <string name="music_notification_channel">Музичний плеєр Jellyfin</string>
++    <string name="music_notification_channel">Музичний плеєр Hearth</string>
+     <string name="media_service_car_item_no_title">Без назви</string>
+     <string name="media_service_car_section_genres">Жанри</string>
+     <string name="media_service_car_section_songs">Пісні</string>
+@@ -57,7 +57,7 @@
+     <string name="pref_music_notification_always_dismissible_summary_off">Сповіщення можна відхилити, лише коли відтворення призупинено</string>
+     <string name="pref_music_notification_always_dismissible_title">Сповіщення плеєра, яке можна закрити</string>
+     <string name="pref_category_music_player">Музичний плеєр</string>
+-    <string name="activity_name_settings">Налаштування Jellyfin</string>
++    <string name="activity_name_settings">Налаштування Hearth</string>
+     <string name="external_player_unknown_error">Невідома помилка у зовнішньому плеєрі. Відстеження відтворення вимкнено.</string>
+     <string name="external_player_invalid_player">Не обрано жодного дійсного зовнішнього плеєра. Відстеження відтворення вимкнено.</string>
+     <string name="external_player_not_supported_yet">Відстеження відтворення поки що не підтримується у вибраному зовнішньому плеєрі. Зверніться до розробників, щоб спробувати додати підтримку.</string>
+@@ -106,7 +106,7 @@
+     <string name="bluetooth_permission_continue">Продовжити</string>
+     <string name="bluetooth_permission_granted">Надано дозвіл на використання Bluetooth</string>
+     <string name="bluetooth_permission_title">Дозволити доступ по Bluetooth\?</string>
+-    <string name="bluetooth_permission_message">Щоб виявити, коли бездротові навушники або динаміки від’єднані, програмі потрібен доступ до Bluetooth. На Android цей дозвіл описується як доступ до пристроїв, розташованих поблизу, і попереджає, що Bluetooth-пристрої можуть бути використані для визначення поточного місцезнаходження. Однак додаток Jellyfin ніколи не використовуватиме цей дозвіл для визначення вашого місцезнаходження.</string>
++    <string name="bluetooth_permission_message">Щоб виявити, коли бездротові навушники або динаміки від’єднані, програмі потрібен доступ до Bluetooth. На Android цей дозвіл описується як доступ до пристроїв, розташованих поблизу, і попереджає, що Bluetooth-пристрої можуть бути використані для визначення поточного місцезнаходження. Однак додаток Hearth ніколи не використовуватиме цей дозвіл для визначення вашого місцезнаходження.</string>
+     <string name="mobile_data_and_roaming_summary">Медіа будуть завантажуватися через WiFi, мобільні та роумінгові мережі.</string>
+     <string name="mobile_data_summary">Медіа будуть завантажуватися через WiFi та мобільні мережі.</string>
+     <string name="wifi_only_summary">Медіа будуть завантажуватися тільки через WiFi.</string>
+@@ -139,7 +139,7 @@
+     <string name="network_buffer_extra_large_description">Максимальний буфер, призначений для повільного або супутникового з\'єднання</string>
+     <string name="media_service_unknown_page">Невідома сторінка</string>
+     <string name="media_service_no_items">Нічого не знайдено</string>
+-    <string name="media_service_auth_expired">Відкрийте програму на телефоні, щоб увійти на сервер Jellyfin.</string>
++    <string name="media_service_auth_expired">Відкрийте програму на телефоні, щоб увійти на сервер Hearth.</string>
+     <string name="media_service_invalid_id">Недійсний ID елемента</string>
+     <string name="media_service_car_section_favorites">Улюблене</string>
+     <string name="media_service_car_section_audiobooks">Аудіокниги</string>
+diff --git a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
+index 97d62556..ac1c8860 100644
+--- a/app/src/main/res/values-vi/strings.xml
++++ b/app/src/main/res/values-vi/strings.xml
+@@ -11,7 +11,7 @@
+     <string name="pref_category_video_player">Trình phát video</string>
+     <string name="pref_music_notification_always_dismissible_title">Loại bỏ thông báo trình phát</string>
+     <string name="pref_category_music_player">Trình phát nhạc</string>
+-    <string name="activity_name_settings">Cài đặt Jellyfin</string>
++    <string name="activity_name_settings">Cài đặt Hearth</string>
+     <string name="external_player_unknown_error">Lỗi không xác định trong trình phát bên ngoài. Đã tắt theo dõi phát lại.</string>
+     <string name="external_player_invalid_player">Không có trình phát bên ngoài hợp lệ nào được chọn. Đã tắt theo dõi phát lại.</string>
+     <string name="external_player_not_supported_yet">Theo dõi phát lại không hỗ trợ ở trình phát bên ngoài đã chọn. Liên hệ với nhà phát triển để cố gắng thêm hỗ trợ cho nó.</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">Trình phát MPV</string>
+     <string name="external_player_app">Ứng dụng trình phát bên ngoài</string>
+     <string name="music_notification_channel_description">Được sử dụng để điều khiển phát nhạc</string>
+-    <string name="music_notification_channel">Trình Phát Nhạc Jellyfin</string>
++    <string name="music_notification_channel">Trình Phát Nhạc Hearth</string>
+     <string name="media_service_car_item_no_title">Không tiêu đề</string>
+     <string name="media_service_car_section_genres">Thể Loại</string>
+     <string name="media_service_car_section_songs">Bài Hát</string>
+@@ -102,7 +102,7 @@
+     <string name="menu_item_hardware_decoding">Giải Mã Phần Cứng</string>
+     <string name="menu_item_software_decoding">Giải Mã Phần Mềm</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">Bắt đầu video ở chế độ ngang theo hướng ngang</string>
+-    <string name="bluetooth_permission_message">Để phát hiện khi tai nghe hoặc loa không dây bị ngắt kết nối, ứng dụng yêu cầu quyền truy cập Bluetooth. Trên Android, quyền này được mô tả là quyền truy cập vào các thiết bị ở gần và cảnh báo rằng các thiết bị Bluetooth có thể được sử dụng để suy ra vị trí hiện tại. Tuy nhiên, ứng dụng Jellyfin sẽ không bao giờ sử dụng quyền này để phát hiện vị trí của bạn.</string>
++    <string name="bluetooth_permission_message">Để phát hiện khi tai nghe hoặc loa không dây bị ngắt kết nối, ứng dụng yêu cầu quyền truy cập Bluetooth. Trên Android, quyền này được mô tả là quyền truy cập vào các thiết bị ở gần và cảnh báo rằng các thiết bị Bluetooth có thể được sử dụng để suy ra vị trí hiện tại. Tuy nhiên, ứng dụng Hearth sẽ không bao giờ sử dụng quyền này để phát hiện vị trí của bạn.</string>
+     <string name="bluetooth_permission_title">Cho phép truy cập Bluetooth\?</string>
+     <string name="bluetooth_permission_continue">Tiếp tục</string>
+     <string name="bluetooth_permission_granted">Quyền Bluetooth đã được cấp</string>
+@@ -131,7 +131,7 @@
+     <string name="special_episode">Đặc biệt</string>
+     <string name="media_service_unknown_page">Trang không xác định</string>
+     <string name="media_service_no_items">Không tìm thấy mục nào</string>
+-    <string name="media_service_auth_expired">Vui lòng mở ứng dụng trên điện thoại để đăng nhập vào máy chủ Jellyfin của bạn.</string>
++    <string name="media_service_auth_expired">Vui lòng mở ứng dụng trên điện thoại để đăng nhập vào máy chủ Hearth của bạn.</string>
+     <string name="media_service_invalid_id">ID mục không hợp lệ</string>
+     <string name="media_service_car_section_favorites">Yêu thích</string>
+     <string name="pref_exoplayer_network_buffer">Kích thước bộ đệm phát lại</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index 2899190e..b6e9210b 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -19,7 +19,7 @@
+     <string name="pref_category_video_player">视频播放器</string>
+     <string name="pref_music_notification_always_dismissible_title">可忽略的播放器通知</string>
+     <string name="pref_category_music_player">音乐播放器</string>
+-    <string name="activity_name_settings">Jellyfin设置</string>
++    <string name="activity_name_settings">Hearth设置</string>
+     <string name="playback_info_and_x_more">....还有 %d 个</string>
+     <string name="playback_info_audio_streams">音频流</string>
+     <string name="playback_info_video_streams">视频流</string>
+@@ -56,7 +56,7 @@
+     <string name="external_player_mpv">MPV 播放器</string>
+     <string name="external_player_app">外部播放器应用</string>
+     <string name="music_notification_channel_description">用于控制音乐播放</string>
+-    <string name="music_notification_channel">Jellyfin 音乐播放器</string>
++    <string name="music_notification_channel">Hearth 音乐播放器</string>
+     <string name="media_service_car_item_no_title">无标题</string>
+     <string name="media_service_car_section_genres">风格</string>
+     <string name="media_service_car_section_songs">歌曲</string>
+@@ -102,7 +102,7 @@
+     <string name="menu_item_hardware_decoding">硬件解码</string>
+     <string name="menu_item_software_decoding">软件解码</string>
+     <string name="button_use_different_server">使用其它服务器</string>
+-    <string name="bluetooth_permission_message">为了检测无线耳机或扬声器是否断开连接，应用需要蓝牙访问权限。在 Android 系统中，该权限被描述为“附近的设备”，权限可以使用蓝牙推断您的当前位置。不过，Jellyfin 应用程序将不会使用该权限来检测你的位置。</string>
++    <string name="bluetooth_permission_message">为了检测无线耳机或扬声器是否断开连接，应用需要蓝牙访问权限。在 Android 系统中，该权限被描述为“附近的设备”，权限可以使用蓝牙推断您的当前位置。不过，Hearth 应用程序将不会使用该权限来检测你的位置。</string>
+     <string name="bluetooth_permission_title">允许使用蓝牙？</string>
+     <string name="bluetooth_permission_continue">继续</string>
+     <string name="bluetooth_permission_granted">已授予蓝牙权限</string>
+@@ -131,7 +131,7 @@
+     <string name="special_episode">特别篇</string>
+     <string name="media_service_unknown_page">未知页面</string>
+     <string name="media_service_no_items">未找到结果</string>
+-    <string name="media_service_auth_expired">请打开您手机上的应用以登录您的Jellyfin服务器。</string>
++    <string name="media_service_auth_expired">请打开您手机上的应用以登录您的Hearth服务器。</string>
+     <string name="media_service_invalid_id">无效的项目ID</string>
+     <string name="media_service_car_section_favorites">收藏夹</string>
+     <string name="media_service_car_section_audiobooks">有声书</string>
+diff --git a/app/src/main/res/values-zh-rTW/strings.xml b/app/src/main/res/values-zh-rTW/strings.xml
+index ea9c0332..417771e6 100644
+--- a/app/src/main/res/values-zh-rTW/strings.xml
++++ b/app/src/main/res/values-zh-rTW/strings.xml
+@@ -21,7 +21,7 @@
+     <string name="pref_video_player_type_title">影片播放器類型</string>
+     <string name="pref_category_video_player">影片播放器</string>
+     <string name="pref_category_music_player">音樂播放器</string>
+-    <string name="activity_name_settings">Jellyfin 設定</string>
++    <string name="activity_name_settings">Hearth 設定</string>
+     <string name="external_player_invalid_play_method">無效的播放方式。</string>
+     <string name="playback_info_and_x_more">...還有 %d 個</string>
+     <string name="playback_info_play_method">播放方式：%s</string>
+@@ -34,7 +34,7 @@
+     <string name="notification_action_rewind">倒帶</string>
+     <string name="notification_action_previous">上一首</string>
+     <string name="music_notification_channel_description">用於控制音樂播放</string>
+-    <string name="music_notification_channel">Jellyfin 音樂播放器</string>
++    <string name="music_notification_channel">Hearth 音樂播放器</string>
+     <string name="media_service_car_item_no_title">無標題</string>
+     <string name="media_service_car_section_genres">風格</string>
+     <string name="media_service_car_section_songs">歌曲</string>
+@@ -96,7 +96,7 @@
+     <string name="button_use_different_server">使用不同的伺服器</string>
+     <string name="menu_item_auto">自動</string>
+     <string name="pref_exoplayer_start_landscape_video_in_landscape">在播放橫向影片時進入橫向模式</string>
+-    <string name="bluetooth_permission_message">Jellyfin</string>
++    <string name="bluetooth_permission_message">Hearth</string>
+     <string name="bluetooth_permission_title">允許存取藍牙？</string>
+     <string name="bluetooth_permission_granted">已獲得藍牙存取權限</string>
+     <string name="player_error_unspecific_exception">播放器發生了錯誤</string>
+diff --git a/app/src/main/res/values/colors.xml b/app/src/main/res/values/colors.xml
+index 4bd4745c..90603456 100644
+--- a/app/src/main/res/values/colors.xml
++++ b/app/src/main/res/values/colors.xml
+@@ -7,7 +7,7 @@
+     <color name="jellyfin_accent">#00a4dc</color>
+ 
+     <!-- Launcher icon background -->
+-    <color name="ic_launcher_background">#000b25</color>
++    <color name="ic_launcher_background">#121820</color>
+ 
+     <!-- Splash logo color for API < 24. API >= 24 will have the default gradient. -->
+     <color name="splash_fill">#fafafa</color>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 7f4007ee..b53eff6a 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -24,7 +24,7 @@
+     <string name="button_use_different_server">Use a different server</string>
+ 
+     <string name="bluetooth_permission_title">Allow Bluetooth access?</string>
+-    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Jellyfin app will never use this permission to detect your location.</string>
++    <string name="bluetooth_permission_message">To detect when wireless headphones or speakers are disconnected, the app requires Bluetooth access. On Android, this permission is described as access to nearby devices, and warns that Bluetooth devices can be used to infer the current location. However, the Hearth app will never use this permission to detect your location.</string>
+     <string name="bluetooth_permission_continue">Continue</string>
+     <string name="bluetooth_permission_granted">Bluetooth permission was granted</string>
+     <string name="battery_optimizations_message">Please disable battery optimizations for media playback while the screen is off.</string>
+@@ -43,7 +43,7 @@
+     <string name="media_service_item_not_found">Media item could not be found</string>
+     <string name="media_service_unknown_page">Unknown page</string>
+     <string name="media_service_no_items">No items found</string>
+-    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your Jellyfin server.</string>
++    <string name="media_service_auth_expired">Please open the app on your phone to sign in to your media server.</string>
+     <string name="media_service_invalid_id">Invalid item ID</string>
+ 
+     <!-- MediaService / Car-related strings -->
+@@ -57,7 +57,7 @@
+     <string name="media_service_car_section_playlists">Playlists</string>
+     <string name="media_service_car_item_no_title">No title</string>
+ 
+-    <string name="music_notification_channel">Jellyfin Music Player</string>
++    <string name="music_notification_channel">Hearth Music Player</string>
+     <string name="music_notification_channel_description">Used for music playback controls</string>
+     <string name="notification_action_previous">Previous</string>
+     <string name="notification_action_rewind">Rewind</string>
+@@ -88,7 +88,7 @@
+     <string name="external_player_invalid_player">No valid external player selected. Playback tracking disabled.</string>
+     <string name="external_player_unknown_error">Unknown error in external player. Playback tracking disabled.</string>
+ 
+-    <string name="activity_name_settings">Jellyfin Settings</string>
++    <string name="activity_name_settings">Hearth Settings</string>
+     <string name="pref_category_music_player">Music player</string>
+     <string name="pref_music_notification_always_dismissible_title">Dismissible player notification</string>
+     <string name="pref_music_notification_always_dismissible_summary_off">The notification can only be dismissed when playback is paused</string>
+diff --git a/app/src/main/res/values/strings_donottranslate.xml b/app/src/main/res/values/strings_donottranslate.xml
+index 4f119927..550fe537 100644
+--- a/app/src/main/res/values/strings_donottranslate.xml
++++ b/app/src/main/res/values/strings_donottranslate.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name" translatable="false">Jellyfin</string>
+-    <string name="app_name_short" translatable="false">Jellyfin</string>
++    <string name="app_name" translatable="false">Hearth</string>
++    <string name="app_name_short" translatable="false">Hearth</string>
+ </resources>

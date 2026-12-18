@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Snedik <cedric@grein.io>
 Date: Tue, 3 Nov 2026 21:52:32 +0100
-Subject: [PATCH 2/6] Fire TV: TV layout, scaling and focus handling
+Subject: [PATCH 2/8] Fire TV: TV layout, scaling and focus handling
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
 ---

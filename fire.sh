@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds "Jellyfin Fire" from the original jellyfin-android source plus the patches and files of this repo.
+# Builds "Hearth" from the original jellyfin-android source plus the patches and files of this repo.
 #
 #   ./fire.sh build           fetch the upstream source, apply patches + overlay, build the signed APK
 #   ./fire.sh prepare         only fetch the upstream source and apply patches + overlay (into work/)
@@ -16,7 +16,7 @@ source "$ROOT/upstream.conf"
 WORK="$ROOT/work/jellyfin-android"
 PATCHES="$ROOT/patches"
 OVERLAY="$ROOT/overlay"
-GIT=(git -c user.name="Jellyfin Fire" -c user.email="jellyfin-fire@localhost" -c advice.detachedHead=false)
+GIT=(git -c user.name="Hearth" -c user.email="hearth@localhost" -c advice.detachedHead=false)
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -87,8 +87,8 @@ cmd_build() {
     mkdir -p "$ROOT/dist"
     local apk
     apk=$(ls -1 "$WORK"/app/build/outputs/apk/libre/release/*.apk | head -1)
-    cp "$apk" "$ROOT/dist/JellyfinFire-$version.apk"
-    echo "Built dist/JellyfinFire-$version.apk"
+    cp "$apk" "$ROOT/dist/Hearth-$version.apk"
+    echo "Built dist/Hearth-$version.apk"
 }
 
 cmd_export() {

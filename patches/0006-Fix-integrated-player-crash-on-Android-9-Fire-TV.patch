@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Snedik <cedric@grein.io>
 Date: Tue, 3 Nov 2026 21:52:32 +0100
-Subject: [PATCH 6/6] Fix integrated player crash on Android 9 / Fire TV
+Subject: [PATCH 6/8] Fix integrated player crash on Android 9 / Fire TV
 
 Starts the foreground service before the asynchronous image load, so it
 isn't stopped by Android for missing the 5 second startForeground()

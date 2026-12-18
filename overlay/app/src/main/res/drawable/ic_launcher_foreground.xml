@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path android:pathData="M512 236 C 605 330 716 438 716 584 C 716 704 622 792 512 792 C 402 792 308 704 308 584 C 308 510 340 452 386 404 C 394 470 428 512 464 526 C 446 438 464 330 512 236 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="512"
+                android:startY="236"
+                android:endX="512"
+                android:endY="792"
+                android:tileMode="clamp">
+                <item android:color="#FFC857" android:offset="0" />
+                <item android:color="#FF8A3D" android:offset="0.55" />
+                <item android:color="#F25C3D" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFE9A8" android:pathData="M512 466 C 566 530 606 574 606 642 C 606 708 564 752 512 752 C 460 752 418 708 418 642 C 418 600 440 568 470 548 C 476 580 494 598 512 606 C 502 558 502 510 512 466 Z" />
+    <path android:fillColor="#FFF7DE" android:pathData="M512 628 C 540 654 556 676 556 702 C 556 734 536 754 512 754 C 488 754 468 734 468 702 C 468 680 482 660 500 650 C 504 662 510 668 518 672 C 512 656 510 644 512 628 Z" />
+</vector>
